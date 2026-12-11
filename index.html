@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educación Integral en la Sexualidad | Noticia Inesperada - 2do BGU</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #2563eb;
+            --secondary: #0d9488;
+            --secondary-dark: #0f766e;
+            --eis-purple: #6d28d9;
+            --eis-pink: #db2777;
+            --accent: #dc2626;
+            --bg-light: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --border-radius: 14px;
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.65;
+            padding: 18px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #311042 0%, #1e3a8a 52%, #0f766e 100%);
+            color: white;
+            text-align: center;
+            padding: 32px 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            border-bottom: 5px solid #f43f5e;
+        }
+
+        .eis-super-banner {
+            display: inline-block;
+            background: linear-gradient(90deg, #ec4899, #8b5cf6);
+            color: #ffffff;
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 10px 26px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px;
+            font-size: 0.92rem;
+        }
+
+        .header-meta span {
+            background: rgba(255, 255, 255, 0.14);
+            padding: 6px 14px;
+            border-radius: 8px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            background-color: white;
+            border: 2px solid var(--primary-light);
+            color: var(--primary-light);
+            padding: 11px 18px;
+            font-weight: 700;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 0.92rem;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary-light);
+            color: white;
+        }
+
+        .tab-btn.locked {
+            border-color: #cbd5e1;
+            color: #94a3b8;
+            background-color: #e2e8f0;
+            cursor: not-allowed;
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            max-width: 1020px;
+            margin: 0 auto;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .platform-connection-banner {
+            background: #ecfdf5;
+            border: 1.5px solid #6ee7b7;
+            color: #065f46;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-weight: 700;
+            font-size: 0.93rem;
+            display: none;
+        }
+
+        /* Formulario Registro Personal */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .full-col {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .eis-super-banner { font-size: 1.05rem; padding: 8px 16px; }
+            header h1 { font-size: 1.4rem; }
+            .tab-content { padding: 20px 16px; }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.92rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.98rem;
+            outline: none;
+            background: #fff;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+        }
+
+        .cedula-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .cedula-row input {
+            flex: 1;
+        }
+
+        .btn-lookup {
+            background: #eff6ff;
+            border: 1.5px solid var(--primary-light);
+            color: var(--primary-light);
+            font-weight: 700;
+            padding: 0 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            white-space: nowrap;
+        }
+
+        .btn-lookup:hover {
+            background: var(--primary-light);
+            color: #fff;
+        }
+
+        /* Bloques Visuales y Conceptuales (80%) */
+        .section-badge {
+            display: inline-block;
+            background: #ede9fe;
+            color: var(--eis-purple);
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .news-hero-card {
+            background: linear-gradient(135deg, #fff1f2 0%, #fdf4ff 100%);
+            border-left: 6px solid var(--eis-pink);
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid #fbcfe8;
+        }
+
+        .news-hero-card h3 {
+            color: #be185d;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .svg-illustration-box {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .svg-illustration-box figcaption {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .stats-ecuador-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .stat-pill {
+            background: #fff;
+            border-radius: 12px;
+            padding: 18px;
+            border-top: 5px solid var(--eis-pink);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .stat-pill.purple { border-top-color: var(--eis-purple); }
+        .stat-pill.teal { border-top-color: var(--secondary); }
+
+        .stat-pill .big-num {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin: 20px 0;
+        }
+
+        .concept-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .concept-card h4 {
+            color: var(--eis-purple);
+            margin-bottom: 8px;
+            font-size: 1.08rem;
+        }
+
+        /* Bloque Matemático (20%) */
+        .math-section-wrapper {
+            background: #f0f9ff;
+            border: 2px solid #bae6fd;
+            border-radius: 14px;
+            padding: 24px;
+            margin-top: 28px;
+        }
+
+        .math-formula {
+            background-color: #ffffff;
+            border-left: 5px solid var(--primary-light);
+            padding: 12px 16px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            padding: 0 4px;
+            font-size: 0.92rem;
+        }
+
+        .numerator { border-bottom: 2px solid #1e293b; padding-bottom: 2px; }
+        .denominator { padding-top: 2px; }
+
+        /* Actividad Previa y Reflexión */
+        .myth-card {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .myth-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-mini {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1.5px solid var(--primary-light);
+            background: #fff;
+            color: var(--primary-light);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-mini:hover {
+            background: var(--primary-light);
+            color: #fff;
+        }
+
+        .reflection-box {
+            background: linear-gradient(135deg, #fdf4ff 0%, #f0fdfa 100%);
+            border: 2px solid #c084fc;
+            border-radius: 14px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+        .btn:disabled { background: #94a3b8; cursor: not-allowed; transform: none; }
+        .btn-eis { background: linear-gradient(135deg, #7c3aed, #db2777); }
+        .btn-primary { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 8px;
+            display: none;
+            font-size: 0.94rem;
+        }
+
+        .feedback.success { display: block; background-color: #dcfce7; color: #166534; border-left: 4px solid #16a34a; }
+        .feedback.error { display: block; background-color: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+
+        /* Evaluación & Temporizador */
+        .timer-box {
+            background-color: #eff6ff;
+            border: 2px solid var(--primary-light);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.08rem;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .avg-rule-note {
+            background: #fefce8;
+            border: 1.5px solid #fde047;
+            color: #854d0e;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .question-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            padding: 18px;
+        }
+
+        .q-tag {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 2px 10px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .q-tag.eis { background: #fce7f3; color: #be185d; }
+        .q-tag.math { background: #dbeafe; color: #1d4ed8; }
+
+        .question-box h4 {
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            font-size: 1.03rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .option-label:hover {
+            background: #eff6ff;
+            border-color: var(--primary-light);
+        }
+
+        .option-label input {
+            margin-right: 10px;
+            transform: scale(1.15);
+        }
+
+        /* Reporte Final */
+        .summary-card {
+            background: #f8fafc;
+            border: 2px solid var(--primary);
+            padding: 26px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .badge-score {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-align: center;
+            margin: 10px 0 4px;
+        }
+
+        .attempts-breakdown-box {
+            background: #eff6ff;
+            border: 1.5px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 12px auto 18px;
+            max-width: 620px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #1e3a8a;
+            font-weight: 700;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+        }
+
+        .sync-banner {
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 0.98rem;
+        }
+        .sync-ok { background: #dcfce7; color: #166534; border: 2px solid #86efac; }
+        .sync-warn { background: #fef3c7; color: #92400e; border: 2px solid #fcd34d; }
+
+        .alert-warning-box {
+            background-color: #fffbeb;
+            border: 2px dashed #d97706;
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #92400e;
+        }
+
+        .review-item {
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            border-left: 4px solid;
+        }
+        .review-ok { background: #f0fdf4; border-color: #16a34a; color: #14532d; }
+        .review-bad { background: #fef2f2; border-color: #dc2626; color: #7f1d1d; }
+
+        @media print {
+            .nav-tabs, .btn, .timer-box, .no-print { display: none !important; }
+            body { background: #fff; padding: 0; }
+            .tab-content { box-shadow: none; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="eis-super-banner">💜 EDUCACIÓN INTEGRAL EN LA SEXUALIDAD (EIS) 💜</div>
+        <h1>Noticia Inesperada: El Embarazo No Intencionado en Niñas y Adolescentes</h1>
+        <p style="font-size: 1.05rem; opacity: 0.95;">Evaluación Individual • Realidad Nacional del Ecuador y Estadística • <strong>2do Año de BGU (16 años)</strong></p>
+        <div class="header-meta">
+            <span>📚 3er Trimestre • Semana 8</span>
+            <span>👨‍🏫 Docente: Msc. Edwin Lliguipuma Enríquez</span>
+            <span>👤 Modalidad Personal • Conceptualización 80% / Matemática 20%</span>
+        </div>
+    </header>
+
+    <!-- NAVEGACIÓN -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('tab-registro')">1. Registro del Estudiante</button>
+        <button class="tab-btn" onclick="switchTab('tab-clase')">2. Realidad Nacional y EIS (80% / 20%)</button>
+        <button class="tab-btn" onclick="switchTab('tab-tarea')">3. Reflexión Personal (16 Años)</button>
+        <button class="tab-btn" onclick="switchTab('tab-evaluacion')">4. Evaluación (20 Preguntas / 10 pts)</button>
+        <button class="tab-btn locked" id="tab-btn-reporte" onclick="switchTab('tab-reporte')">🔒 5. Resultado y Plataforma</button>
+    </div>
+
+    <!-- PESTAÑA 1: REGISTRO PERSONAL DEL ESTUDIANTE -->
+    <div id="tab-registro" class="tab-content active">
+        <div id="platform-badge-top" class="platform-connection-banner">
+            🔗 Conectado con Plataforma Matemática BGU • Al terminar tu evaluación, tu nota (o promedio de 2 intentos) sobre 10 puntos se registrará automáticamente con tu número de cédula.
+        </div>
+
+        <h2 style="color: var(--primary); margin-bottom: 8px;">1. Registro de Datos Personales del Estudiante</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Esta actividad es <strong>individual</strong>. Verifica tu número de cédula y tus datos de 2do de BGU antes de comenzar.</p>
+
+        <form id="student-form" onsubmit="event.preventDefault(); guardarRegistro();">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="cedula-estudiante">Cédula de Identidad (Conexión Plataforma):</label>
+                    <div class="cedula-row">
+                        <input type="text" id="cedula-estudiante" placeholder="Ingresa tus 10 dígitos de cédula" maxlength="13" required onblur="buscarEstudiantePorCedula()">
+                        <button type="button" class="btn-lookup" onclick="buscarEstudiantePorCedula()">🔍 Verificar</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="curso">Curso:</label>
+                    <input type="text" id="curso" value="2DO DE BGU" readonly style="background-color: #e2e8f0; font-weight: 700;">
+                </div>
+
+                <div class="form-group full-col">
+                    <label for="nombre-estudiante">Apellidos y Nombres Completos del Estudiante:</label>
+                    <input type="text" id="nombre-estudiante" placeholder="Ej. Pérez Gómez Juan Carlos" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="especialidad">Especialidad:</label>
+                    <select id="especialidad" required>
+                        <option value="">-- Seleccione Especialidad --</option>
+                        <option value="INFORMÁTICA">INFORMÁTICA</option>
+                        <option value="CONTABILIDAD">CONTABILIDAD</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="paralelo">Paralelo:</label>
+                    <select id="paralelo" required>
+                        <option value="">-- Seleccione Paralelo --</option>
+                        <option value="A">Paralelo A</option>
+                        <option value="B">Paralelo B</option>
+                        <option value="C">Paralelo C</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="lookup-feedback" class="feedback" style="margin-top: 14px;"></div>
+
+            <div style="margin-top: 26px; text-align: center;">
+                <button type="submit" class="btn btn-eis">Guardar Mis Datos e Ir a la Realidad Nacional y EIS →</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- PESTAÑA 2: CLASE DIDÁCTICA (80% CONCEPTUALIZACIÓN Y REALIDAD ECUADOR / 20% MATEMÁTICA) -->
+    <div id="tab-clase" class="tab-content">
+        <span class="section-badge">Bloque 1 • Conceptualización y Realidad Nacional (80%)</span>
+        <h2 style="color: var(--primary); margin-bottom: 16px;">¿Qué está pasando en Ecuador con el Embarazo Adolescente?</h2>
+
+        <div class="news-hero-card">
+            <h3>📰 Noticia Inesperada: El Embarazo No Intencionado en Niñas y Adolescentes</h3>
+            <p style="margin-bottom: 12px;">
+                De acuerdo con los informes del <strong>Fondo de Población de las Naciones Unidas (UNFPA)</strong> y registros del <strong>Ministerio de Salud Pública (MSP)</strong>, <strong>Ecuador ocupa uno de los primeros lugares en América Latina</strong> con mayor tasa de embarazo en niñas y adolescentes.
+            </p>
+            <p>
+                Cada año en nuestro país, <strong>más de 30,000 niñas y adolescentes menores de 19 años dan a luz</strong> (más de 80 nacimientos cada día), y cerca del <strong>35% de estos casos ocurren en niñas menores de 15 años</strong>. En el caso de niñas menores de 14 años, la ley ecuatoriana reconoce que se trata de una grave alerta de <strong>violencia sexual y vulneración de derechos</strong> que exige protección inmediata.
+            </p>
+        </div>
+
+        <!-- DIBUJO / INFOGRAFÍA SVG 1: PANORAMA ECUADOR Y PROYECTO DE VIDA A LOS 16 AÑOS -->
+        <figure class="svg-illustration-box">
+            <svg viewBox="0 0 820 260" width="100%" style="max-width: 780px; height: auto;" role="img" aria-label="Infografía visual del impacto en Ecuador y Proyecto de Vida a los 16 años">
+                <defs>
+                    <linearGradient id="gradCard1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fdf2f8"/>
+                        <stop offset="100%" stop-color="#fce7f3"/>
+                    </linearGradient>
+                    <linearGradient id="gradCard2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#eff6ff"/>
+                        <stop offset="100%" stop-color="#dbeafe"/>
+                    </linearGradient>
+                    <linearGradient id="gradCard3" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f0fdfa"/>
+                        <stop offset="100%" stop-color="#ccfbf1"/>
+                    </linearGradient>
+                </defs>
+
+                <rect x="5" y="5" width="810" height="250" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="410" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">PANORAMA EN ECUADOR: ¿POR QUÉ HABLAR DE EIS A LOS 16 AÑOS?</text>
+
+                <rect x="25" y="52" width="245" height="182" rx="12" fill="url(#gradCard1)" stroke="#f472b6" stroke-width="2"/>
+                <circle cx="147" cy="92" r="24" fill="#db2777"/>
+                <text x="147" y="99" text-anchor="middle" font-size="22" fill="#ffffff">🇪🇨</text>
+                <text x="147" y="138" text-anchor="middle" font-size="14" font-weight="800" fill="#9d174d">REALIDAD NACIONAL</text>
+                <text x="147" y="160" text-anchor="middle" font-size="12" fill="#334155">+30,000 partos al año</text>
+                <text x="147" y="178" text-anchor="middle" font-size="12" fill="#334155">en menores de 19 años.</text>
+                <text x="147" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be185d">Mayor incidencia en Costa</text>
+                <text x="147" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be185d">y Amazonía ecuatoriana.</text>
+
+                <path d="M 275 143 L 298 143" stroke="#64748b" stroke-width="3"/>
+                <polygon points="295,137 306,143 295,149" fill="#64748b"/>
+
+                <rect x="308" y="52" width="215" height="182" rx="12" fill="url(#gradCard2)" stroke="#60a5fa" stroke-width="2"/>
+                <circle cx="415" cy="92" r="24" fill="#2563eb"/>
+                <text x="415" y="99" text-anchor="middle" font-size="22" fill="#ffffff">🎒</text>
+                <text x="415" y="138" text-anchor="middle" font-size="14" font-weight="800" fill="#1e40af">IMPACTO ESCOLAR</text>
+                <text x="415" y="160" text-anchor="middle" font-size="12" fill="#334155">Deserción en Bachillerato,</text>
+                <text x="415" y="178" text-anchor="middle" font-size="12" fill="#334155">riesgos de salud y freno</text>
+                <text x="415" y="196" text-anchor="middle" font-size="12" fill="#334155">al desarrollo económico</text>
+                <text x="415" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Afecta tu futuro a los 16 años</text>
+
+                <path d="M 528 143 L 551 143" stroke="#64748b" stroke-width="3"/>
+                <polygon points="548,137 559,143 548,149" fill="#64748b"/>
+
+                <rect x="561" y="52" width="234" height="182" rx="12" fill="url(#gradCard3)" stroke="#2dd4bf" stroke-width="2"/>
+                <circle cx="678" cy="92" r="24" fill="#0d9488"/>
+                <text x="678" y="99" text-anchor="middle" font-size="22" fill="#ffffff">🎓</text>
+                <text x="678" y="138" text-anchor="middle" font-size="14" font-weight="800" fill="#115e59">PROTECCIÓN CON EIS</text>
+                <text x="678" y="160" text-anchor="middle" font-size="12" fill="#334155">Ciencia, consentimiento,</text>
+                <text x="678" y="178" text-anchor="middle" font-size="12" fill="#334155">prevención y autocuidado</text>
+                <text x="678" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">¡Cumplir tu Proyecto de Vida</text>
+                <text x="678" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">y graduarte de Bachiller!</text>
+            </svg>
+            <figcaption>Figura 1. Relación entre la realidad nacional en Ecuador, el riesgo de deserción escolar y la Educación Integral en la Sexualidad.</figcaption>
+        </figure>
+
+        <!-- Cifras clave en tarjetas -->
+        <div class="stats-ecuador-grid">
+            <div class="stat-pill">
+                <span class="big-num">+30,000</span>
+                <p><strong>Nacimientos al año</strong> en madres menores de 19 años en Ecuador.</p>
+            </div>
+            <div class="stat-pill purple">
+                <span class="big-num">~35%</span>
+                <p>Ocurren en <strong>niñas menores de 15 años</strong>, una edad crítica de desarrollo.</p>
+            </div>
+            <div class="stat-pill teal">
+                <span class="big-num">16 Años</span>
+                <p>Tu edad promedio en <strong>2do de BGU</strong>: etapa clave para consolidar metas y prevenir riesgos.</p>
+            </div>
+        </div>
+
+        <!-- DIBUJO / INFOGRAFÍA SVG 2: LOS 4 PILARES DE LA EIS -->
+        <figure class="svg-illustration-box">
+            <svg viewBox="0 0 820 220" width="100%" style="max-width: 780px; height: auto;" role="img" aria-label="Los 4 Pilares de la Educación Integral en la Sexualidad">
+                <rect x="5" y="5" width="810" height="210" rx="16" fill="#faf5ff" stroke="#d8b4fe" stroke-width="2"/>
+                <text x="410" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#6d28d9">LOS 4 PILARES DE LA EDUCACIÓN INTEGRAL EN LA SEXUALIDAD (EIS)</text>
+
+                <rect x="22" y="52" width="180" height="145" rx="12" fill="#ffffff" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="112" y="86" text-anchor="middle" font-size="28">🧭</text>
+                <text x="112" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#581c87">1. Proyecto de Vida</text>
+                <text x="112" y="136" text-anchor="middle" font-size="11.5" fill="#475569">Priorizar tus estudios,</text>
+                <text x="112" y="153" text-anchor="middle" font-size="11.5" fill="#475569">metas personales y</text>
+                <text x="112" y="170" text-anchor="middle" font-size="11.5" fill="#475569">futuro profesional.</text>
+
+                <rect x="218" y="52" width="180" height="145" rx="12" fill="#ffffff" stroke="#f472b6" stroke-width="1.5"/>
+                <text x="308" y="86" text-anchor="middle" font-size="28">🤝</text>
+                <text x="308" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#9d174d">2. Consentimiento</text>
+                <text x="308" y="136" text-anchor="middle" font-size="11.5" fill="#475569">Relaciones sanas,</text>
+                <text x="308" y="153" text-anchor="middle" font-size="11.5" fill="#475569">libres de presión,</text>
+                <text x="308" y="170" text-anchor="middle" font-size="11.5" fill="#475569">chantaje o violencia.</text>
+
+                <rect x="414" y="52" width="180" height="145" rx="12" fill="#ffffff" stroke="#2dd4bf" stroke-width="1.5"/>
+                <text x="504" y="86" text-anchor="middle" font-size="28">🩺</text>
+                <text x="504" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#115e59">3. Salud y Prevención</text>
+                <text x="504" y="136" text-anchor="middle" font-size="11.5" fill="#475569">Información científica,</text>
+                <text x="504" y="153" text-anchor="middle" font-size="11.5" fill="#475569">doble protección y</text>
+                <text x="504" y="170" text-anchor="middle" font-size="11.5" fill="#475569">atención en el MSP.</text>
+
+                <rect x="610" y="52" width="188" height="145" rx="12" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+                <text x="704" y="86" text-anchor="middle" font-size="28">⚖️</text>
+                <text x="704" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">4. Corresponsabilidad</text>
+                <text x="704" y="136" text-anchor="middle" font-size="11.5" fill="#475569">Hombres y mujeres</text>
+                <text x="704" y="153" text-anchor="middle" font-size="11.5" fill="#475569">comparten deberes,</text>
+                <text x="704" y="170" text-anchor="middle" font-size="11.5" fill="#475569">respeto e igualdad.</text>
+            </svg>
+            <figcaption>Figura 2. Pilares fundamentales de la Educación Integral en la Sexualidad para adolescentes de 2do de BGU.</figcaption>
+        </figure>
+
+        <div class="concept-grid">
+            <div class="concept-card">
+                <h4>💡 ¿Qué es realmente la EIS?</h4>
+                <p>Es un proceso educativo basado en <strong>evidencia científica y derechos humanos</strong>. Te ayuda a comprender tu cuerpo, emociones, valores y relaciones a los 16 años, desmontando mitos peligrosos de redes sociales y promoviendo decisiones responsables.</p>
+            </div>
+            <div class="concept-card">
+                <h4>🛡️ Derechos y Salud Pública en Ecuador</h4>
+                <p>En Ecuador, los centros de salud del <strong>MSP</strong> ofrecen servicios amigables y confidenciales para adolescentes. Además, el uso correcto del <strong>preservativo (condón)</strong> es el único método que brinda <em>doble protección</em> (previene embarazos no intencionados e ITS).</p>
+            </div>
+        </div>
+
+        <!-- BLOQUE MATEMÁTICO (20%) -->
+        <div class="math-section-wrapper">
+            <span class="section-badge" style="background:#dbeafe; color:#1d4ed8;">Bloque 2 • Aplicación Matemática Sencilla (20%)</span>
+            <h3 style="color: var(--primary); margin-bottom: 10px;">📊 Medidas de Dispersión aplicadas a los Datos del Ecuador</h3>
+            <p style="margin-bottom: 14px;">
+                Para entender cómo varían las edades en los casos de embarazo adolescente registrados en un centro de salud ($n = 10$ adolescentes: <strong>14, 16, 13, 17, 15, 16, 14, 18, 15, 14</strong>), usamos 4 herramientas estadísticas súper sencillas:
+            </p>
+
+            <!-- DIBUJO SVG 3: GRÁFICO VISUAL DE DISPERSIÓN -->
+            <figure class="svg-illustration-box">
+                <svg viewBox="0 0 760 165" width="100%" style="max-width: 720px; height: auto;" role="img" aria-label="Gráfico visual de Rango, Media y Desviación Estándar">
+                    <rect x="5" y="5" width="750" height="155" rx="12" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+                    <text x="380" y="28" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">VISUALIZACIÓN DE DISPERSIÓN DE EDADES (13 A 18 AÑOS)</text>
+
+                    <line x1="80" y1="95" x2="680" y2="95" stroke="#334155" stroke-width="3"/>
+                    <circle cx="100" cy="95" r="7" fill="#dc2626"/><text x="100" y="120" text-anchor="middle" font-size="12" font-weight="700">13 (Mín)</text>
+                    <circle cx="215" cy="95" r="6" fill="#2563eb"/><text x="215" y="120" text-anchor="middle" font-size="12">14</text>
+                    <circle cx="330" cy="95" r="6" fill="#2563eb"/><text x="330" y="120" text-anchor="middle" font-size="12">15</text>
+
+                    <line x1="353" y1="55" x2="353" y2="132" stroke="#0d9488" stroke-width="3" stroke-dasharray="5,3"/>
+                    <rect x="295" y="38" width="116" height="22" rx="6" fill="#0d9488"/>
+                    <text x="353" y="53" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">Media x̄ = 15.2</text>
+
+                    <circle cx="445" cy="95" r="6" fill="#2563eb"/><text x="445" y="120" text-anchor="middle" font-size="12">16</text>
+                    <circle cx="560" cy="95" r="6" fill="#2563eb"/><text x="560" y="120" text-anchor="middle" font-size="12">17</text>
+                    <circle cx="660" cy="95" r="7" fill="#dc2626"/><text x="660" y="120" text-anchor="middle" font-size="12" font-weight="700">18 (Máx)</text>
+
+                    <path d="M 100 138 L 100 146 L 660 146 L 660 138" fill="none" stroke="#dc2626" stroke-width="2"/>
+                    <text x="380" y="143" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">Rango (R) = 18 − 13 = 5 años de amplitud</text>
+                </svg>
+                <figcaption>Figura 3. La Media (15.2 años) ubica el centro; el Rango (5 años) mide la amplitud total; la Desviación Estándar (1.55 años) indica cuánto varían en promedio respecto a la media.</figcaption>
+            </figure>
+
+            <div class="math-formula">
+                <strong>1. Media Aritmética (x̄):</strong>
+                <span>x̄ = </span>
+                <div class="fraction"><span class="numerator">∑ x<sub>i</sub></span><span class="denominator">n</span></div>
+                <span style="font-size: 0.92rem; color: #475569;">➜ Suma de datos ÷ total de datos = 152 ÷ 10 = <strong>15.2 años</strong></span>
+            </div>
+
+            <div class="math-formula">
+                <strong>2. Rango (R):</strong>
+                <span>R = X<sub>máx</sub> − X<sub>mín</sub></span>
+                <span style="font-size: 0.92rem; color: #475569;">➜ Dato mayor menos dato menor = 18 − 13 = <strong>5 años</strong></span>
+            </div>
+
+            <div class="math-formula">
+                <strong>3. Varianza Muestral (s²):</strong>
+                <span>s² = </span>
+                <div class="fraction"><span class="numerator">∑ (x<sub>i</sub> − x̄)²</span><span class="denominator">n − 1</span></div>
+                <span style="font-size: 0.92rem; color: #475569;">➜ Suma de desviaciones al cuadrado ÷ (n − 1) = 21.6 ÷ 9 = <strong>2.4</strong></span>
+            </div>
+
+            <div class="math-formula">
+                <strong>4. Desviación Estándar (s):</strong>
+                <span>s = √s²</span>
+                <span style="font-size: 0.92rem; color: #475569;">➜ Raíz cuadrada de la varianza = √2.4 = <strong>1.55 años</strong></span>
+            </div>
+        </div>
+
+        <div style="margin-top: 28px; text-align: center;">
+            <button class="btn btn-eis" onclick="switchTab('tab-tarea')">Ir a Mi Reflexión Personal (16 Años) →</button>
+        </div>
+    </div>
+
+    <!-- PESTAÑA 3: ACTIVIDAD PREVIA Y REFLEXIÓN PERSONAL PARA ESTUDIANTES DE 16 AÑOS -->
+    <div id="tab-tarea" class="tab-content">
+        <span class="section-badge">Preparación antes de Evaluar • Jóvenes de 16 Años</span>
+        <h2 style="color: var(--primary); margin-bottom: 8px;">3. Actividad Previa: Mitos vs. Realidad y Reflexión Personal</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Antes de rendir tu evaluación sobre 10 puntos, pon a prueba lo que sabes y escribe tu reflexión personal como estudiante de 2do de BGU.</p>
+
+        <div class="myth-card">
+            <strong>1. Afirmación:</strong> <em>"La Educación Integral en la Sexualidad (EIS) incita a los jóvenes de 16 años a iniciar su vida sexual antes de tiempo."</em>
+            <div class="myth-buttons">
+                <button type="button" class="btn-mini" onclick="verificarMito(1, false)">❌ Es un MITO</button>
+                <button type="button" class="btn-mini" onclick="verificarMito(1, true)">✅ Es REALIDAD</button>
+            </div>
+            <div id="mito-fb-1" class="feedback"></div>
+        </div>
+
+        <div class="myth-card">
+            <strong>2. Afirmación:</strong> <em>"En Ecuador, más de 30,000 niñas y adolescentes menores de 19 años dan a luz cada año, afectando su permanencia en el colegio."</em>
+            <div class="myth-buttons">
+                <button type="button" class="btn-mini" onclick="verificarMito(2, false)">❌ Es un MITO</button>
+                <button type="button" class="btn-mini" onclick="verificarMito(2, true)">✅ Es REALIDAD</button>
+            </div>
+            <div id="mito-fb-2" class="feedback"></div>
+        </div>
+
+        <div class="myth-card">
+            <strong>3. Afirmación:</strong> <em>"La prevención del embarazo no intencionado es responsabilidad exclusiva de la mujer."</em>
+            <div class="myth-buttons">
+                <button type="button" class="btn-mini" onclick="verificarMito(3, false)">❌ Es un MITO</button>
+                <button type="button" class="btn-mini" onclick="verificarMito(3, true)">✅ Es REALIDAD</button>
+            </div>
+            <div id="mito-fb-3" class="feedback"></div>
+        </div>
+
+        <div class="myth-card">
+            <strong>4. Afirmación:</strong> <em>"El preservativo (condón) es el único método que ofrece doble protección: previene embarazos no intencionados e Infecciones de Transmisión Sexual (ITS)."</em>
+            <div class="myth-buttons">
+                <button type="button" class="btn-mini" onclick="verificarMito(4, false)">❌ Es un MITO</button>
+                <button type="button" class="btn-mini" onclick="verificarMito(4, true)">✅ Es REALIDAD</button>
+            </div>
+            <div id="mito-fb-4" class="feedback"></div>
+        </div>
+
+        <div class="reflection-box">
+            <h3 style="color: var(--eis-purple); margin-bottom: 10px;">💭 Mi Reflexión Personal (Estudiante de 2do BGU • ~16 años)</h3>
+            <p style="font-size: 0.94rem; margin-bottom: 16px;">Responde de manera personal y sincera. Tu reflexión quedará guardada en tu acta individual:</p>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+                <label for="refl-1">1. A tus 16 años, ¿qué metas de tu Proyecto de Vida (graduarte, universidad, trabajo, sueños personales) se verían más afectadas ante un embarazo no intencionado?</label>
+                <textarea id="refl-1" rows="2" placeholder="Escribe aquí tu reflexión personal..."></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+                <label for="refl-2">2. ¿Qué consejo le darías a un compañero o compañera de tu colegio en Ecuador para que tome decisiones informadas y responsables?</label>
+                <textarea id="refl-2" rows="2" placeholder="Escribe un mensaje positivo y preventivo..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                <button type="button" class="btn" onclick="guardarReflexion()">💾 Guardar Mi Reflexión</button>
+                <button type="button" class="btn btn-eis" onclick="irAEvaluacionDesdeReflexion()">Ir a la Evaluación (20 Preguntas / 10 pts) →</button>
+            </div>
+            <div id="refl-feedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- PESTAÑA 4: EVALUACIÓN DE 20 PREGUNTAS (0.50 PTS C/U = 10 PUNTOS) -->
+    <div id="tab-evaluacion" class="tab-content">
+        <h2 style="color: var(--primary); margin-bottom: 8px;">4. Evaluación Individual: EIS, Realidad Nacional y Dispersión</h2>
+        <p style="color: var(--text-muted); margin-bottom: 14px;">20 preguntas súper sencillas (<strong>0.50 puntos cada una = 10.00 puntos</strong>). 16 conceptuales (80%) y 4 matemáticas (20%).</p>
+
+        <div class="timer-box">
+            <div>⏱️ Tiempo Restante: <span id="timer-display">30:00</span></div>
+            <div>🔄 Intentos Disponibles: <span id="intentos-display">2</span> / 2</div>
+            <div>🎯 Puntaje: <strong>0.50 pts × 20 = 10 pts</strong></div>
+        </div>
+
+        <div class="avg-rule-note" id="avg-rule-banner">
+            📊 Regla de Calificación: Tienes hasta 2 intentos. Si realizas los 2 intentos, se calculará automáticamente el <strong>PROMEDIO de ambos</strong> y esa nota final se enviará a la plataforma.
+        </div>
+
+        <form id="quiz-form">
+            <div id="preguntas-dinamicas-container"></div>
+
+            <div style="text-align: center; margin-top: 25px;">
+                <button type="button" id="btn-evaluar" class="btn btn-eis" style="font-size: 1.05rem; padding: 14px 28px;" onclick="evaluarTest()">
+                    ✔ Finalizar Intento y Enviar Nota a la Plataforma
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- PESTAÑA 5: REPORTE FINAL CON CONEXIÓN DIRECTA A LA PLATAFORMA -->
+    <div id="tab-reporte" class="tab-content">
+        <h2 style="color: var(--primary); margin-bottom: 16px;">5. Acta Individual de Resultados y Plataforma</h2>
+
+        <div id="bloqueo-mensaje" class="alert-warning-box">
+            <h3>🚫 ACCESO RESTRINGIDO</h3>
+            <p style="margin-top: 8px;">Para ver tu informe final y registrar tu nota en la plataforma, debes cumplir obligatoriamente:</p>
+            <ol style="text-align: left; display: inline-block; margin-top: 10px; line-height: 1.8;">
+                <li><strong>1. Registrar tus datos personales y cédula</strong> en la Pestaña 1.</li>
+                <li><strong>2. Responder y finalizar la evaluación de 20 preguntas</strong> en la Pestaña 4.</li>
+            </ol>
+        </div>
+
+        <div id="contenido-reporte-oficial" style="display: none;">
+            <div id="plataforma-sync-banner" class="sync-banner sync-warn no-print">
+                ⏳ Enviando calificación a la Plataforma Matemática BGU...
+            </div>
+
+            <div class="summary-card">
+                <div style="text-align: center;">
+                    <span class="status-badge" id="badge-estado-final">FIN DE LA EVALUACIÓN INDIVIDUAL • EIS 2DO BGU</span>
+                </div>
+                <div id="badge-nota" class="badge-score">0.00 / 10.00 Puntos</div>
+                <p id="badge-aciertos" style="text-align: center; font-weight: 700; color: var(--text-muted); margin-bottom: 8px;">Último intento: 0 de 20 aciertos</p>
+                <div id="badge-desglose-intentos" class="attempts-breakdown-box">
+                    Intento 1: 0.00 pts
+                </div>
+
+                <div id="detalles-reporte" style="font-size: 1.02rem; line-height: 1.85;">
+                    <p><strong>Tema:</strong> Educación Integral en la Sexualidad: Noticia Inesperada (Embarazo No Intencionado)</p>
+                    <p><strong>Estudiante:</strong> <span id="rep-nombre" style="color: var(--primary); font-weight: 700;">-</span></p>
+                    <p><strong>Cédula de Identidad:</strong> <span id="rep-cedula" style="font-weight: 700;">-</span></p>
+                    <p><strong>Curso, Especialidad y Paralelo:</strong> 2DO DE BGU — <span id="rep-especialidad">-</span> (Paralelo <span id="rep-paralelo">-</span>)</p>
+                    <p><strong>Reflexión Personal (16 años):</strong> <span id="rep-reflexion" style="font-style: italic; color: #475569;">No registrada</span></p>
+                    <p><strong>Intentos Utilizados:</strong> <span id="rep-intentos">0 de 2</span></p>
+                    <p><strong>Fecha y Hora de Finalización:</strong> <span id="rep-fecha">--/--/----</span> — <span id="rep-hora">--:--:--</span></p>
+                    <p><strong>Docente:</strong> Msc. Edwin Lliguipuma Enríquez</p>
+                    <p><strong>Estado Oficial:</strong> <span id="rep-estado" style="font-weight: bold; color: var(--primary);">FIN DE LA EVALUACIÓN</span></p>
+                </div>
+
+                <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--primary);">Detalle de tus 20 Respuestas (Último intento):</h4>
+                <div id="detalle-respuestas-reporte"></div>
+            </div>
+
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;" class="no-print">
+                <button class="btn btn-eis" onclick="sincronizarNotaConPlataforma()">🔄 Reenviar Nota a la Plataforma</button>
+                <button class="btn btn-primary" onclick="window.print()">🖨 Imprimir o Guardar en PDF</button>
+                <button class="btn" onclick="descargarComprobanteTxt()">💾 Descargar Comprobante (.txt)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const PLATAFORMA_API_URL = "https://plataforma-matematicas-bgu.onrender.com";
+        const urlParams = new URLSearchParams(window.location.search);
+        const URL_CEDULA = (urlParams.get("cedula") || localStorage.getItem("cedula_estudiante") || "").trim();
+        const URL_EVALUACION_ID = (urlParams.get("evaluacion_id") || "").trim();
+        const URL_MODULO_ID = (urlParams.get("modulo_id") || "").trim();
+        const URL_CALIFICAR_URL = (urlParams.get("calificar_url") || "").trim();
+
+        if (URL_CEDULA) {
+            localStorage.setItem("cedula_estudiante", URL_CEDULA);
+        }
+
+        const MAX_INTENTOS = 2;
+        let notasIntentos = [];
+        let intentosRestantes = MAX_INTENTOS;
+        let timerSeconds = 1800; // 30 Minutos
+        let timerInterval = null;
+        let timerIniciado = false;
+        let fechaFin = "";
+        let horaFin = "";
+        let notaFinal = 0;
+        let aciertosTotales = 0;
+        let evaluado = false;
+        let registroGuardado = false;
+        let reflexionGuardadaTexto = "";
+
+        const bancoPreguntas = [
+            // 16 PREGUNTAS CONCEPTUALES (80%) - SÚPER SENCILLAS
+            {
+                id: 1, tipo: "eis",
+                pregunta: "1. ¿Cuál es el tema central de Educación Integral en la Sexualidad (EIS) abordado en esta clase?",
+                opciones: [
+                    "Noticia Inesperada: El embarazo no intencionado en niñas y adolescentes",
+                    "Ecuaciones trigonométricas aplicadas a la física",
+                    "Historia de la geometría analítica en Europa"
+                ],
+                correcta: 0
+            },
+            {
+                id: 2, tipo: "eis",
+                pregunta: "2. ¿Qué significan las siglas EIS?",
+                opciones: [
+                    "Educación Integral en la Sexualidad",
+                    "Estadística Inicial Secundaria",
+                    "Estudio Internacional de Salud"
+                ],
+                correcta: 0
+            },
+            {
+                id: 3, tipo: "eis",
+                pregunta: "3. Según los informes del UNFPA y datos de Ecuador, ¿cuántas niñas y adolescentes menores de 19 años dan a luz cada año en nuestro país?",
+                opciones: [
+                    "Más de 30,000 niñas y adolescentes al año",
+                    "Menos de 500 adolescentes al año",
+                    "Exactamente 2,000 adolescentes al año"
+                ],
+                correcta: 0
+            },
+            {
+                id: 4, tipo: "eis",
+                pregunta: "4. Aproximadamente, ¿qué porcentaje de esos embarazos en Ecuador ocurre en niñas menores de 15 años?",
+                opciones: [
+                    "Alrededor del 35%",
+                    "El 1%",
+                    "El 95%"
+                ],
+                correcta: 0
+            },
+            {
+                id: 5, tipo: "eis",
+                pregunta: "5. ¿Cuál es una de las consecuencias educativas más frecuentes de un embarazo no intencionado a los 16 años?",
+                opciones: [
+                    "La deserción o abandono escolar del bachillerato",
+                    "Obtener automáticamente una beca universitaria",
+                    "No tiene ningún efecto en los estudios"
+                ],
+                correcta: 0
+            },
+            {
+                id: 6, tipo: "eis",
+                pregunta: "6. ¿Por qué es fundamental la Educación Integral en la Sexualidad (EIS) para jóvenes de 16 años (2do de BGU)?",
+                opciones: [
+                    "Porque brinda información científica para tomar decisiones responsables y proteger su proyecto de vida",
+                    "Porque reemplaza todas las materias del bachillerato técnico",
+                    "Porque solo enseña fórmulas matemáticas"
+                ],
+                correcta: 0
+            },
+            {
+                id: 7, tipo: "eis",
+                pregunta: "7. ¿Qué es el Proyecto de Vida en la adolescencia?",
+                opciones: [
+                    "El plan personal de metas educativas, profesionales y personales que cada joven construye para su futuro",
+                    "Un examen de matemáticas del tercer trimestre",
+                    "Una red social exclusiva para colegios"
+                ],
+                correcta: 0
+            },
+            {
+                id: 8, tipo: "eis",
+                pregunta: "8. En Ecuador, todo embarazo en niñas menores de 14 años constituye una alerta grave de:",
+                opciones: [
+                    "Violencia sexual y vulneración de derechos que requiere protección inmediata",
+                    "Un proceso normal de la adolescencia",
+                    "Un requisito para graduarse del colegio"
+                ],
+                correcta: 0
+            },
+            {
+                id: 9, tipo: "eis",
+                pregunta: "9. ¿Qué significa el consentimiento en una relación entre adolescentes?",
+                opciones: [
+                    "Un acuerdo libre, claro, voluntario y sin ningún tipo de presión o chantaje",
+                    "Aceptar algo por miedo a perder a la pareja",
+                    "Guardar silencio cuando algo nos incomoda"
+                ],
+                correcta: 0
+            },
+            {
+                id: 10, tipo: "eis",
+                pregunta: "10. ¿Qué regiones del Ecuador suelen registrar las tasas más altas de embarazo adolescente?",
+                opciones: [
+                    "Principalmente provincias de la Costa y la Amazonía",
+                    "Únicamente las Islas Galápagos",
+                    "Solo en las zonas urbanas de Quito"
+                ],
+                correcta: 0
+            },
+            {
+                id: 11, tipo: "eis",
+                pregunta: "11. ¿Qué significa la corresponsabilidad masculina en la prevención del embarazo no intencionado?",
+                opciones: [
+                    "Que tanto hombres como mujeres comparten la responsabilidad de informarse, cuidarse y respetar decisiones",
+                    "Que solo la mujer debe preocuparse por la prevención",
+                    "Que los hombres no participan en la educación sexual"
+                ],
+                correcta: 0
+            },
+            {
+                id: 12, tipo: "eis",
+                pregunta: "12. ¿Cuál es el único método que ofrece doble protección (previene embarazos no intencionados e Infecciones de Transmisión Sexual)?",
+                opciones: [
+                    "El preservativo (condón) usado correctamente",
+                    "Las vitaminas y el ejercicio físico",
+                    "Confiar en rumores de internet"
+                ],
+                correcta: 0
+            },
+            {
+                id: 13, tipo: "eis",
+                pregunta: "13. ¿La Educación Integral en la Sexualidad (EIS) promueve el inicio temprano de las relaciones sexuales?",
+                opciones: [
+                    "Falso; promueve el autocuidado, postergar el inicio sexual y tomar decisiones informadas",
+                    "Verdadero; obliga a los estudiantes a tener pareja",
+                    "Verdadero; prohíbe estudiar una carrera"
+                ],
+                correcta: 0
+            },
+            {
+                id: 14, tipo: "eis",
+                pregunta: "14. ¿A qué servicios gratuitos tienen derecho los adolescentes de 16 años en los centros de salud pública del Ecuador (MSP)?",
+                opciones: [
+                    "A consejería confidencial, información científica y atención integral en salud",
+                    "A ningún servicio hasta cumplir los 25 años",
+                    "Solo a atención dental de emergencia"
+                ],
+                correcta: 0
+            },
+            {
+                id: 15, tipo: "eis",
+                pregunta: "15. Además de la biología, ¿qué otros aspectos abarca la Educación Integral en la Sexualidad?",
+                opciones: [
+                    "Emociones, valores, respeto, igualdad de género, derechos y toma de decisiones",
+                    "Únicamente operaciones algebraicas",
+                    "Solo reglas de ortografía"
+                ],
+                correcta: 0
+            },
+            {
+                id: 16, tipo: "eis",
+                pregunta: "16. ¿Para qué nos sirve estudiar datos reales sobre el embarazo adolescente en el colegio?",
+                opciones: [
+                    "Para comprender la magnitud del problema en Ecuador y tomar decisiones conscientes sobre nuestro futuro",
+                    "Para memorizar números sin reflexionar",
+                    "Para juzgar o discriminar a otras personas"
+                ],
+                correcta: 0
+            },
+
+            // 4 PREGUNTAS MATEMÁTICAS SÚPER SENCILLAS (20%)
+            {
+                id: 17, tipo: "math",
+                pregunta: "17. (Matemática - Rango) Si las edades registradas en una muestra van desde los 13 años hasta los 18 años, ¿cuál es el Rango (R = X_máx − X_mín)?",
+                opciones: [
+                    "5 años (18 − 13)",
+                    "31 años (18 + 13)",
+                    "15 años"
+                ],
+                correcta: 0
+            },
+            {
+                id: 18, tipo: "math",
+                pregunta: "18. (Matemática - Media) En un taller de EIS participaron 4 estudiantes de 15, 16, 16 y 17 años (suma = 64). ¿Cuál es la Media Aritmética (x̄ = 64 ÷ 4)?",
+                opciones: [
+                    "16 años",
+                    "14 años",
+                    "20 años"
+                ],
+                correcta: 0
+            },
+            {
+                id: 19, tipo: "math",
+                pregunta: "19. (Matemática - Desviación Estándar) Si la Varianza (s²) de un conjunto de datos es 4, ¿cuál es su Desviación Estándar (s = √4)?",
+                opciones: [
+                    "2",
+                    "16",
+                    "8"
+                ],
+                correcta: 0
+            },
+            {
+                id: 20, tipo: "math",
+                pregunta: "20. (Matemática - Interpretación) En la muestra de Ecuador (Media = 15.2 años y Desviación Estándar s = 1.55 años), ¿qué indica s = 1.55 años?",
+                opciones: [
+                    "Que las edades varían en promedio 1.55 años respecto a la media de 15.2 años",
+                    "Que todas las estudiantes tienen exactamente 1.55 años",
+                    "Que solo hubo 1 nacimiento en todo el país"
+                ],
+                correcta: 0
+            }
+        ];
+
+        function obtenerStorageKeyIntentos(cedula) {
+            const scope = URL_MODULO_ID || URL_EVALUACION_ID || "sem8_eis_2bgu";
+            return `eis_intentos_${scope}_${cedula}`;
+        }
+
+        function cargarHistorialIntentos(cedula) {
+            if (!cedula) return;
+            try {
+                const raw = localStorage.getItem(obtenerStorageKeyIntentos(cedula));
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    if (Array.isArray(data.notas) && data.notas.length > 0) {
+                        notasIntentos = data.notas.slice(0, MAX_INTENTOS).map(Number);
+                        intentosRestantes = Math.max(0, MAX_INTENTOS - notasIntentos.length);
+                        notaFinal = calcularPromedioIntentos(notasIntentos);
+                        fechaFin = data.fechaFin || "";
+                        horaFin = data.horaFin || "";
+                        evaluado = true;
+
+                        document.getElementById('intentos-display').innerText = intentosRestantes;
+                        const btnReporte = document.getElementById('tab-btn-reporte');
+                        btnReporte.classList.remove('locked');
+                        btnReporte.innerText = "5. Resultado y Plataforma";
+
+                        if (intentosRestantes === 0) {
+                            document.getElementById('btn-evaluar').disabled = true;
+                            document.getElementById('btn-evaluar').innerText = "Sin intentos restantes (2 de 2 completados)";
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function guardarHistorialIntentos(cedula) {
+            if (!cedula) return;
+            try {
+                localStorage.setItem(obtenerStorageKeyIntentos(cedula), JSON.stringify({
+                    notas: notasIntentos,
+                    notaFinal: notaFinal,
+                    fechaFin: fechaFin,
+                    horaFin: horaFin
+                }));
+            } catch (e) {}
+        }
+
+        function calcularPromedioIntentos(arrNotas) {
+            if (!arrNotas || arrNotas.length === 0) return 0;
+            if (arrNotas.length === 1) return Math.round(arrNotas[0] * 100) / 100;
+            const suma = arrNotas[0] + arrNotas[1];
+            return Math.round((suma / 2) * 100) / 100;
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function renderizarPreguntas() {
+            const cont = document.getElementById("preguntas-dinamicas-container");
+            cont.innerHTML = "";
+            bancoPreguntas.forEach((q) => {
+                const opcionesMezcladas = shuffleArray(
+                    q.opciones.map((txt, idx) => ({ txt, esCorrecta: idx === q.correcta }))
+                );
+                q.opcionesRenderizadas = opcionesMezcladas;
+
+                const box = document.createElement("div");
+                box.className = "question-box";
+                box.innerHTML = `
+                    <span class="q-tag ${q.tipo}">${q.tipo === "eis" ? "Conceptualización EIS / Ecuador (0.50 pts)" : "Matemática Aplicada (0.50 pts)"}</span>
+                    <h4>${q.pregunta}</h4>
+                    ${opcionesMezcladas.map((op, i) => `
+                        <label class="option-label">
+                            <input type="radio" name="q_${q.id}" value="${i}">
+                            <span>${op.txt}</span>
+                        </label>
+                    `).join("")}
+                `;
+                cont.appendChild(box);
+            });
+        }
+
+        async function buscarEstudiantePorCedula(silencioso = false) {
+            const cedInput = document.getElementById("cedula-estudiante");
+            const fb = document.getElementById("lookup-feedback");
+            const ced = (cedInput ? cedInput.value : "").trim();
+            if (!ced || ced.length < 8) return;
+
+            localStorage.setItem("cedula_estudiante", ced);
+            cargarHistorialIntentos(ced);
+
+            try {
+                const resp = await fetch(`${PLATAFORMA_API_URL}/api/estudiante/${encodeURIComponent(ced)}/`);
+                const data = await resp.json();
+                if (data && data.encontrado) {
+                    const nomInput = document.getElementById("nombre-estudiante");
+                    if (nomInput) nomInput.value = data.apellidos_nombres || "";
+
+                    const cursoStr = data.curso || "";
+                    const espSel = document.getElementById("especialidad");
+                    if (espSel) {
+                        for (const opt of espSel.options) {
+                            if (opt.value && cursoStr.toLowerCase().includes(opt.value.toLowerCase())) {
+                                espSel.value = opt.value;
+                                break;
+                            }
+                        }
+                    }
+                    const parSel = document.getElementById("paralelo");
+                    if (parSel) {
+                        const m = cursoStr.match(/['"“”]([A-C])['"“”]/i);
+                        if (m) parSel.value = m[1].toUpperCase();
+                    }
+
+                    document.getElementById("platform-badge-top").style.display = "block";
+                    if (!silencioso && fb) {
+                        fb.className = "feedback success";
+                        fb.textContent = `✅ Estudiante verificado en la plataforma: ${data.apellidos_nombres}`;
+                    }
+                } else if (!silencioso && fb) {
+                    fb.className = "feedback error";
+                    fb.textContent = "ℹ️ Cédula no encontrada en la lista automática; completa manualmente tus apellidos, nombres, especialidad y paralelo.";
+                }
+            } catch (e) {}
+        }
+
+        document.addEventListener("DOMContentLoaded", async function() {
+            renderizarPreguntas();
+            if (URL_CEDULA) {
+                const cedInput = document.getElementById("cedula-estudiante");
+                if (cedInput) cedInput.value = URL_CEDULA;
+                document.getElementById("platform-badge-top").style.display = "block";
+                await buscarEstudiantePorCedula(true);
+            }
+        });
+
+        function datosRegistradosValidos() {
+            const ced = document.getElementById('cedula-estudiante').value.trim();
+            const nombre = document.getElementById('nombre-estudiante').value.trim();
+            const esp = document.getElementById('especialidad').value;
+            const par = document.getElementById('paralelo').value;
+            return Boolean(ced && nombre && esp && par);
+        }
+
+        function guardarRegistro() {
+            if (!datosRegistradosValidos()) {
+                alert("⚠️ Debes completar tu cédula, apellidos y nombres, especialidad y paralelo.");
+                return;
+            }
+
+            const ced = document.getElementById('cedula-estudiante').value.trim();
+            localStorage.setItem("cedula_estudiante", ced);
+            cargarHistorialIntentos(ced);
+
+            registroGuardado = true;
+            alert("✅ Tus datos personales se han guardado correctamente. Ahora revisa la realidad nacional y EIS.");
+            switchTab('tab-clase');
+        }
+
+        function verificarMito(num, esRealidadSeleccionada) {
+            const respuestasMitos = {
+                1: {
+                    esRealidad: false,
+                    texto: "Correcto: Es un MITO. Estudios internacionales demuestran que la EIS retrasa el inicio de las relaciones sexuales y fomenta decisiones responsables y seguras."
+                },
+                2: {
+                    esRealidad: true,
+                    texto: "Correcto: Es REALIDAD. En Ecuador nacen cada año más de 30,000 bebés de madres menores de 19 años, lo que aumenta la deserción escolar."
+                },
+                3: {
+                    esRealidad: false,
+                    texto: "Correcto: Es un MITO. La corresponsabilidad significa que tanto hombres como mujeres comparten el cuidado, el respeto y la prevención."
+                },
+                4: {
+                    esRealidad: true,
+                    texto: "Correcto: Es REALIDAD. El preservativo (condón) usado correctamente es el único método que ofrece doble protección (embarazo + ITS)."
+                }
+            };
+
+            const item = respuestasMitos[num];
+            const fb = document.getElementById(`mito-fb-${num}`);
+            if (esRealidadSeleccionada === item.esRealidad) {
+                fb.className = "feedback success";
+                fb.textContent = "✅ " + item.texto;
+            } else {
+                fb.className = "feedback error";
+                fb.textContent = "💡 Revisa bien: " + item.texto;
+            }
+        }
+
+        function guardarReflexion() {
+            const r1 = document.getElementById("refl-1").value.trim();
+            const r2 = document.getElementById("refl-2").value.trim();
+            const fb = document.getElementById("refl-feedback");
+
+            if (!r1 || !r2) {
+                fb.className = "feedback error";
+                fb.textContent = "⚠️ Por favor responde ambas preguntas de reflexión personal antes de guardar.";
+                return false;
+            }
+
+            reflexionGuardadaTexto = `Metas a mis 16 años: "${r1}" | Consejo preventivo: "${r2}"`;
+            fb.className = "feedback success";
+            fb.textContent = "✅ ¡Tu reflexión personal se guardó! Aparecerá en tu acta de resultados.";
+            return true;
+        }
+
+        function irAEvaluacionDesdeReflexion() {
+            const r1 = document.getElementById("refl-1").value.trim();
+            const r2 = document.getElementById("refl-2").value.trim();
+            if (r1 && r2) {
+                guardarReflexion();
+            }
+            switchTab('tab-evaluacion');
+        }
+
+        function switchTab(tabId) {
+            if (tabId === 'tab-reporte') {
+                if (!registroGuardado || !datosRegistradosValidos()) {
+                    alert("🚫 ¡ACCIÓN BLOQUEADA!\nPrimero debes registrar tus DATOS PERSONALES y CÉDULA en la Pestaña 1.");
+                    switchTab('tab-registro');
+                    return;
+                }
+                if (!evaluado) {
+                    alert("🚫 ¡ACCIÓN BLOQUEADA!\nPrimero debes completar y finalizar la EVALUACIÓN de 20 preguntas en la Pestaña 4.");
+                    switchTab('tab-evaluacion');
+                    return;
+                }
+            }
+
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+
+            const btnIndex = ['tab-registro', 'tab-clase', 'tab-tarea', 'tab-evaluacion', 'tab-reporte'].indexOf(tabId);
+            if (btnIndex !== -1) {
+                document.querySelectorAll('.tab-btn')[btnIndex].classList.add('active');
+            }
+
+            if (tabId === 'tab-evaluacion' && !timerIniciado && intentosRestantes > 0) {
+                iniciarTemporizador();
+            }
+
+            actualizarResumen();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function iniciarTemporizador() {
+            clearInterval(timerInterval);
+            timerSeconds = 1800;
+            timerIniciado = true;
+            document.getElementById('timer-display').innerText = "30:00";
+
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                let min = Math.floor(timerSeconds / 60);
+                let sec = timerSeconds % 60;
+                document.getElementById('timer-display').innerText =
+                    `${min < 10 ? '0' : ''}${min}:${sec < 10 ? '0' : ''}${sec}`;
+
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    alert("⏰ ¡El tiempo de 30 minutos ha finalizado! Se calificará automáticamente.");
+                    evaluarTest(true);
+                }
+            }, 1000);
+        }
+
+        async function evaluarTest(forzadoPorTiempo = false) {
+            if (!registroGuardado || !datosRegistradosValidos()) {
+                alert('⚠️ Debes registrar tus datos personales y cédula en la Pestaña 1 antes de rendir la evaluación.');
+                switchTab('tab-registro');
+                return;
+            }
+
+            if (intentosRestantes <= 0) {
+                alert('🚫 Ya has completado tus 2 intentos permitidos. Tu promedio final ya está registrado.');
+                switchTab('tab-reporte');
+                return;
+            }
+
+            let sinResponder = [];
+            if (!forzadoPorTiempo) {
+                bancoPreguntas.forEach((q) => {
+                    const sel = document.querySelector(`input[name="q_${q.id}"]:checked`);
+                    if (!sel) sinResponder.push(q.id);
+                });
+
+                if (sinResponder.length > 0) {
+                    alert(`⚠️ Debes responder OBLIGATORIAMENTE LAS 20 PREGUNTAS.\nPreguntas pendientes: ${sinResponder.join(', ')}`);
+                    return;
+                }
+            }
+
+            aciertosTotales = 0;
+            const detalleCont = document.getElementById("detalle-respuestas-reporte");
+            detalleCont.innerHTML = "";
+
+            bancoPreguntas.forEach((q) => {
+                const sel = document.querySelector(`input[name="q_${q.id}"]:checked`);
+                const idx = sel ? parseInt(sel.value) : -1;
+                const opcionElegida = idx !== -1 ? q.opcionesRenderizadas[idx] : null;
+                const opcionCorrecta = q.opcionesRenderizadas.find(o => o.esCorrecta);
+                const esCorrecta = opcionElegida ? opcionElegida.esCorrecta : false;
+
+                if (esCorrecta) aciertosTotales++;
+
+                const div = document.createElement("div");
+                div.className = `review-item ${esCorrecta ? "review-ok" : "review-bad"}`;
+                div.innerHTML = `<strong>Pregunta ${q.id}:</strong> ${esCorrecta ? "✔ Correcta (+0.50 pts)" : `✘ Incorrecta — Respuesta correcta: <strong>${opcionCorrecta.txt}</strong>`}`;
+                detalleCont.appendChild(div);
+            });
+
+            const notaIntentoActual = Math.round((aciertosTotales * 0.5) * 100) / 100;
+            notasIntentos.push(notaIntentoActual);
+            notaFinal = calcularPromedioIntentos(notasIntentos);
+
+            intentosRestantes = Math.max(0, MAX_INTENTOS - notasIntentos.length);
+            document.getElementById('intentos-display').innerText = intentosRestantes;
+
+            const ahora = new Date();
+            fechaFin = ahora.toLocaleDateString('es-EC');
+            horaFin = ahora.toLocaleTimeString('es-EC');
+
+            const cedulaActiva = document.getElementById('cedula-estudiante').value.trim();
+            guardarHistorialIntentos(cedulaActiva);
+
+            evaluado = true;
+            clearInterval(timerInterval);
+            timerIniciado = false;
+
+            const btnReporte = document.getElementById('tab-btn-reporte');
+            btnReporte.classList.remove('locked');
+            btnReporte.innerText = "5. Resultado y Plataforma";
+
+            if (intentosRestantes === 0) {
+                document.getElementById('btn-evaluar').disabled = true;
+                document.getElementById('btn-evaluar').innerText = "Sin intentos restantes (2 de 2 completados)";
+            } else {
+                document.getElementById('avg-rule-banner').innerHTML =
+                    `📊 Intento 1 registrado: <strong>${notasIntentos[0].toFixed(2)} / 10.00 pts</strong>. Si realizas este 2do intento, tu nota oficial será el <strong>PROMEDIO</strong> entre ambos intentos.`;
+                renderizarPreguntas();
+            }
+
+            actualizarResumen();
+            switchTab('tab-reporte');
+            await sincronizarNotaConPlataforma();
+        }
+
+        function actualizarResumen() {
+            if (registroGuardado && evaluado) {
+                document.getElementById('bloqueo-mensaje').style.display = "none";
+                document.getElementById('contenido-reporte-oficial').style.display = "block";
+
+                const cedActiva = (document.getElementById('cedula-estudiante').value || URL_CEDULA || "No ingresada").trim();
+                const nomActivo = (document.getElementById('nombre-estudiante').value || "Sin nombre").trim();
+
+                document.getElementById('badge-nota').innerText = `${notaFinal.toFixed(2)} / 10.00 Puntos`;
+                document.getElementById('badge-aciertos').innerText = `Último intento: ${aciertosTotales} de 20 preguntas correctas`;
+
+                const desgloseBox = document.getElementById('badge-desglose-intentos');
+                if (notasIntentos.length === 1) {
+                    desgloseBox.innerHTML =
+                        `📌 <strong>Intento 1:</strong> ${notasIntentos[0].toFixed(2)} / 10.00 pts &nbsp;|&nbsp; ` +
+                        `<em>Te queda 1 intento disponible (si lo realizas, se enviará el promedio de ambos).</em>`;
+                } else if (notasIntentos.length >= 2) {
+                    desgloseBox.innerHTML =
+                        `📊 <strong>Intento 1:</strong> ${notasIntentos[0].toFixed(2)} pts &nbsp;+&nbsp; ` +
+                        `<strong>Intento 2:</strong> ${notasIntentos[1].toFixed(2)} pts &nbsp;➔&nbsp; ` +
+                        `<span style="color:#0f766e;">Promedio Oficial: ${notaFinal.toFixed(2)} / 10.00 pts</span>`;
+                }
+
+                document.getElementById('rep-nombre').innerText = nomActivo;
+                document.getElementById('rep-cedula').innerText = cedActiva;
+                document.getElementById('rep-especialidad').innerText = document.getElementById('especialidad').value || "-";
+                document.getElementById('rep-paralelo').innerText = document.getElementById('paralelo').value || "-";
+                document.getElementById('rep-reflexion').innerText = reflexionGuardadaTexto || "No ingresada en pestaña 3";
+                document.getElementById('rep-intentos').innerText = `${notasIntentos.length} de ${MAX_INTENTOS}`;
+                document.getElementById('rep-fecha').innerText = fechaFin || "Pendiente";
+                document.getElementById('rep-hora').innerText = horaFin || "Pendiente";
+
+                const repEstado = document.getElementById('rep-estado');
+                const etiquetaModo = notasIntentos.length >= 2 ? "PROMEDIO DE 2 INTENTOS" : "1ER INTENTO";
+                repEstado.innerText = `FIN DE LA EVALUACIÓN — ${etiquetaModo} (${notaFinal.toFixed(2)} / 10.00 Puntos)`;
+                repEstado.style.color = notaFinal >= 7 ? '#0f766e' : '#dc2626';
+            } else {
+                document.getElementById('bloqueo-mensaje').style.display = "block";
+                document.getElementById('contenido-reporte-oficial').style.display = "none";
+            }
+        }
+
+        async function sincronizarNotaConPlataforma() {
+            const banner = document.getElementById("plataforma-sync-banner");
+            const cedulaActiva = (document.getElementById("cedula-estudiante").value || URL_CEDULA || localStorage.getItem("cedula_estudiante") || "").trim();
+
+            if (!cedulaActiva) {
+                banner.className = "sync-banner sync-warn no-print";
+                banner.innerHTML = "⚠️ No se detectó número de cédula. Ingresa tu cédula en la Pestaña 1 para vincular tu nota.";
+                return;
+            }
+
+            localStorage.setItem("cedula_estudiante", cedulaActiva);
+            const tipoTexto = notasIntentos.length >= 2 ? "promedio de los 2 intentos" : "calificación";
+            banner.className = "sync-banner sync-warn no-print";
+            banner.innerHTML = `⏳ Enviando ${tipoTexto} (${notaFinal.toFixed(2)} / 10.00) de la cédula ${cedulaActiva} a la Plataforma Matemática BGU...`;
+
+            let enviado = false;
+
+            if (typeof window.enviarNotaPlataforma === "function") {
+                await window.enviarNotaPlataforma(notaFinal);
+                if (URL_MODULO_ID || URL_CALIFICAR_URL) {
+                    enviado = true;
+                }
+            }
+
+            if (URL_EVALUACION_ID) {
+                try {
+                    const resp = await fetch(`${PLATAFORMA_API_URL}/api/evaluacion/guardar-nota/`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            cedula: cedulaActiva,
+                            evaluacion_id: URL_EVALUACION_ID,
+                            nota: notaFinal
+                        })
+                    });
+                    const data = await resp.json();
+                    if (data && data.ok) enviado = true;
+                } catch (e) {}
+            }
+
+            if (enviado) {
+                banner.className = "sync-banner sync-ok no-print";
+                banner.innerHTML = `✅ ¡${notasIntentos.length >= 2 ? "Promedio final" : "Calificación"} (${notaFinal.toFixed(2)} / 10.00 puntos) registrado exitosamente en la Plataforma Matemática BGU para la cédula ${cedulaActiva}!`;
+            } else {
+                banner.className = "sync-banner sync-warn no-print";
+                banner.innerHTML = `ℹ️ Nota oficial calculada: <strong>${notaFinal.toFixed(2)} / 10.00</strong> (Cédula: ${cedulaActiva}). Si abriste este archivo fuera de un módulo asignado en la plataforma, descarga o imprime tu comprobante como respaldo.`;
+            }
+        }
+
+        function descargarComprobanteTxt() {
+            const nom = document.getElementById('nombre-estudiante').value.trim();
+            const ced = document.getElementById('cedula-estudiante').value.trim() || URL_CEDULA || "N/A";
+            const esp = document.getElementById('especialidad').value;
+            const par = document.getElementById('paralelo').value;
+            const desglose = notasIntentos.length >= 2
+                ? `Intento 1: ${notasIntentos[0].toFixed(2)} | Intento 2: ${notasIntentos[1].toFixed(2)} | PROMEDIO FINAL: ${notaFinal.toFixed(2)} / 10.00`
+                : `Intento 1: ${notasIntentos[0].toFixed(2)} | NOTA FINAL: ${notaFinal.toFixed(2)} / 10.00`;
+
+            const contenido =
+                `ACTA INDIVIDUAL DE EVALUACIÓN - EDUCACIÓN INTEGRAL EN LA SEXUALIDAD (EIS)\n` +
+                `Tema: Noticia Inesperada - El Embarazo No Intencionado en Niñas y Adolescentes\n` +
+                `Estudiante: ${nom}\n` +
+                `Cédula: ${ced}\n` +
+                `Curso: 2DO DE BGU (${esp} - Paralelo ${par})\n` +
+                `Reflexión Personal: ${reflexionGuardadaTexto || "No ingresada"}\n` +
+                `${desglose}\n` +
+                `Fecha y Hora: ${fechaFin} ${horaFin}\n` +
+                `Docente: Msc. Edwin Lliguipuma Enríquez`;
+
+            const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `Acta_EIS_${ced}.txt`;
+            a.click();
+        }
+    </script>
+
+    <!-- SCRIPT DE CONEXIÓN DIRECTA CON PLATAFORMA MATEMÁTICA BGU -->
+    <script>
+    (function () {
+      const p = new URLSearchParams(window.location.search);
+      const API_BASE = (p.get("api_url") || "https://plataforma-matematicas-bgu.onrender.com").replace(/\/+$/, "");
+      const MODULO_ID = p.get("modulo_id") || "";
+      const CALIFICAR_URL = p.get("calificar_url") || (MODULO_ID ? `${API_BASE}/api/modulo/${MODULO_ID}/calificar/` : "");
+      const CEDULA = (p.get("cedula") || localStorage.getItem("cedula_estudiante") || "").trim();
+      if (CEDULA) localStorage.setItem("cedula_estudiante", CEDULA);
+
+      window.enviarNotaPlataforma = async function (notaOAciertos, totalOpcional) {
+        const cedulaActual = (p.get("cedula") || localStorage.getItem("cedula_estudiante") || "").trim();
+        if (!CALIFICAR_URL || !cedulaActual) return;
+        const payload = { cedula: cedulaActual };
+        if (totalOpcional !== undefined && totalOpcional !== null) {
+          payload.aciertos = Number(notaOAciertos);
+          payload.total = Number(totalOpcional);
+        } else {
+          payload.nota = Number(notaOAciertos);
+        }
+        try {
+          await fetch(CALIFICAR_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } catch (e) {}
+      };
+
+      const origFetch = window.fetch;
+      window.fetch = function (url, opts) {
+        try {
+          const cedulaActual = (p.get("cedula") || localStorage.getItem("cedula_estudiante") || "").trim();
+          if (CALIFICAR_URL && cedulaActual && typeof url === "string" && url.includes("script.google.com") && opts && opts.body) {
+            const txt = typeof opts.body === "string" ? opts.body : "";
+            const mNota = txt.match(/"(?:nota|puntaje|calificacion|aciertos)"\s*:\s*"?([0-9]+(?:[.,][0-9]+)?)"?/i);
+            const mTot = txt.match(/"total"\s*:\s*"?([0-9]+(?:[.,][0-9]+)?)"?/i);
+            if (mNota) {
+              window.enviarNotaPlataforma(mNota[1].replace(",", "."), mTot ? mTot[1].replace(",", ".") : null);
+            }
+          }
+        } catch (e) {}
+        return origFetch.apply(this, arguments);
+      };
+    })();
+    </script>
+</body>
+</html>
