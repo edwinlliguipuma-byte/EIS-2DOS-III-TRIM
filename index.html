@@ -140,6 +140,12 @@
             display: none;
         }
 
+        .platform-connection-banner.warn {
+            background: #fffbeb;
+            border-color: #fcd34d;
+            color: #92400e;
+        }
+
         /* Formulario Registro Personal */
         .form-grid {
             display: grid;
@@ -156,6 +162,7 @@
             .eis-super-banner { font-size: 1.05rem; padding: 8px 16px; }
             header h1 { font-size: 1.4rem; }
             .tab-content { padding: 20px 16px; }
+            .cedula-row { flex-direction: column; }
         }
 
         .form-group {
@@ -177,6 +184,7 @@
             font-size: 0.98rem;
             outline: none;
             background: #fff;
+            width: 100%;
         }
 
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
@@ -197,62 +205,111 @@
             background: #eff6ff;
             border: 1.5px solid var(--primary-light);
             color: var(--primary-light);
-            font-weight: 700;
-            padding: 0 14px;
+            padding: 10px 16px;
             border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.92rem;
             cursor: pointer;
-            font-size: 0.88rem;
             white-space: nowrap;
+            transition: all 0.2s ease;
         }
 
         .btn-lookup:hover {
             background: var(--primary-light);
-            color: #fff;
+            color: #ffffff;
         }
 
-        /* Bloques Visuales y Conceptuales (80%) */
+        /* Botones generales */
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            filter: brightness(0.93);
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-eis {
+            background: linear-gradient(90deg, var(--eis-purple), var(--eis-pink));
+        }
+
+        .btn-primary {
+            background-color: var(--primary-light);
+        }
+
+        .btn-mini {
+            background: #ffffff;
+            color: var(--text-dark);
+            border: 1.5px solid #cbd5e1;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-mini:hover {
+            border-color: var(--eis-purple);
+            background: #faf5ff;
+        }
+
+        /* Bloque Didáctico */
         .section-badge {
             display: inline-block;
-            background: #ede9fe;
-            color: var(--eis-purple);
+            background: #fce7f3;
+            color: #be185d;
             font-weight: 800;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
             padding: 4px 12px;
             border-radius: 999px;
-            text-transform: uppercase;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
 
         .news-hero-card {
-            background: linear-gradient(135deg, #fff1f2 0%, #fdf4ff 100%);
-            border-left: 6px solid var(--eis-pink);
-            padding: 24px;
+            background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
+            border-left: 5px solid var(--eis-pink);
+            padding: 20px 22px;
             border-radius: 12px;
-            margin-bottom: 24px;
-            border: 1px solid #fbcfe8;
+            margin-bottom: 22px;
         }
 
         .news-hero-card h3 {
-            color: #be185d;
-            font-size: 1.3rem;
+            color: #9d174d;
             margin-bottom: 10px;
+            font-size: 1.2rem;
         }
 
         .svg-illustration-box {
             background: #ffffff;
-            border: 1.5px solid #e2e8f0;
+            border: 1px solid #e2e8f0;
             border-radius: 14px;
-            padding: 18px;
-            margin: 20px 0;
+            padding: 16px;
             text-align: center;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            margin: 22px 0;
         }
 
         .svg-illustration-box figcaption {
-            font-size: 0.88rem;
-            color: var(--text-muted);
             margin-top: 10px;
-            font-weight: 600;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            font-style: italic;
         }
 
         .stats-ecuador-grid {
@@ -263,180 +320,172 @@
         }
 
         .stat-pill {
-            background: #fff;
+            background: #fdf2f8;
+            border: 1.5px solid #f9a8d4;
             border-radius: 12px;
             padding: 18px;
-            border-top: 5px solid var(--eis-pink);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
             text-align: center;
         }
 
-        .stat-pill.purple { border-top-color: var(--eis-purple); }
-        .stat-pill.teal { border-top-color: var(--secondary); }
+        .stat-pill.purple {
+            background: #f5f3ff;
+            border-color: #c4b5fd;
+        }
 
-        .stat-pill .big-num {
+        .stat-pill.teal {
+            background: #f0fdfa;
+            border-color: #5eead4;
+        }
+
+        .big-num {
+            display: block;
             font-size: 2rem;
             font-weight: 900;
-            color: var(--primary);
-            display: block;
-            margin-bottom: 4px;
+            color: var(--eis-pink);
+            line-height: 1.2;
+            margin-bottom: 6px;
         }
+
+        .stat-pill.purple .big-num { color: var(--eis-purple); }
+        .stat-pill.teal .big-num { color: var(--secondary-dark); }
 
         .concept-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 18px;
             margin: 20px 0;
         }
 
         .concept-card {
             background: #f8fafc;
-            border: 1px solid #cbd5e1;
+            border: 1.5px solid #cbd5e1;
+            border-top: 4px solid var(--eis-purple);
             border-radius: 12px;
-            padding: 20px;
+            padding: 18px;
         }
 
         .concept-card h4 {
-            color: var(--eis-purple);
+            color: var(--primary);
             margin-bottom: 8px;
-            font-size: 1.08rem;
+            font-size: 1.05rem;
         }
 
-        /* Bloque Matemático (20%) */
         .math-section-wrapper {
             background: #f0f9ff;
-            border: 2px solid #bae6fd;
+            border: 1.5px solid #93c5fd;
             border-radius: 14px;
-            padding: 24px;
-            margin-top: 28px;
+            padding: 22px;
+            margin-top: 24px;
         }
 
         .math-formula {
-            background-color: #ffffff;
-            border-left: 5px solid var(--primary-light);
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
             padding: 12px 16px;
-            margin: 10px 0;
-            border-radius: 8px;
-            font-size: 1.05rem;
+            margin-top: 12px;
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             gap: 10px;
-            flex-wrap: wrap;
+            font-size: 0.98rem;
         }
 
         .fraction {
             display: inline-flex;
             flex-direction: column;
+            align-items: center;
             vertical-align: middle;
-            text-align: center;
-            padding: 0 4px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
+            line-height: 1.15;
+            margin: 0 2px;
         }
 
-        .numerator { border-bottom: 2px solid #1e293b; padding-bottom: 2px; }
-        .denominator { padding-top: 2px; }
+        .fraction .numerator {
+            border-bottom: 1.5px solid var(--text-dark);
+            padding: 0 5px 2px;
+        }
 
-        /* Actividad Previa y Reflexión */
+        .fraction .denominator {
+            padding: 2px 5px 0;
+        }
+
+        /* Mitos y Reflexión */
         .myth-card {
             background: #f8fafc;
             border: 1.5px solid #e2e8f0;
+            border-left: 4px solid var(--eis-purple);
             border-radius: 12px;
-            padding: 18px;
-            margin-bottom: 16px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
         }
 
         .myth-buttons {
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
             margin-top: 10px;
-            flex-wrap: wrap;
         }
-
-        .btn-mini {
-            padding: 8px 16px;
-            border-radius: 8px;
-            border: 1.5px solid var(--primary-light);
-            background: #fff;
-            color: var(--primary-light);
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-mini:hover {
-            background: var(--primary-light);
-            color: #fff;
-        }
-
-        .reflection-box {
-            background: linear-gradient(135deg, #fdf4ff 0%, #f0fdfa 100%);
-            border: 2px solid #c084fc;
-            border-radius: 14px;
-            padding: 24px;
-            margin-top: 24px;
-        }
-
-        .btn {
-            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
-            color: white;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 10px;
-            font-size: 0.98rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.15s ease, opacity 0.2s ease;
-        }
-
-        .btn:hover { transform: translateY(-1px); opacity: 0.95; }
-        .btn:disabled { background: #94a3b8; cursor: not-allowed; transform: none; }
-        .btn-eis { background: linear-gradient(135deg, #7c3aed, #db2777); }
-        .btn-primary { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
 
         .feedback {
             margin-top: 10px;
-            font-weight: 600;
             padding: 10px 14px;
             border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
             display: none;
-            font-size: 0.94rem;
         }
 
-        .feedback.success { display: block; background-color: #dcfce7; color: #166534; border-left: 4px solid #16a34a; }
-        .feedback.error { display: block; background-color: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+        .feedback.success {
+            display: block;
+            background: #f0fdf4;
+            border: 1.5px solid #86efac;
+            color: #166534;
+        }
 
-        /* Evaluación & Temporizador */
+        .feedback.error {
+            display: block;
+            background: #fef2f2;
+            border: 1.5px solid #fca5a5;
+            color: #991b1b;
+        }
+
+        .reflection-box {
+            background: #faf5ff;
+            border: 1.5px solid #d8b4fe;
+            border-radius: 14px;
+            padding: 22px;
+            margin-top: 22px;
+        }
+
+        /* Temporizador y Evaluación */
         .timer-box {
-            background-color: #eff6ff;
-            border: 2px solid var(--primary-light);
+            background: #1e293b;
+            color: #ffffff;
+            padding: 14px 18px;
             border-radius: 12px;
-            padding: 14px;
-            text-align: center;
-            font-weight: 800;
-            color: var(--primary);
-            font-size: 1.08rem;
-            margin-bottom: 14px;
             display: flex;
-            justify-content: space-around;
-            align-items: center;
             flex-wrap: wrap;
-            gap: 10px;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-weight: 700;
+            font-size: 0.96rem;
         }
 
         .avg-rule-note {
-            background: #fefce8;
-            border: 1.5px solid #fde047;
-            color: #854d0e;
-            padding: 10px 14px;
+            background: #eff6ff;
+            border: 1.5px solid #93c5fd;
+            color: #1e3a8a;
+            padding: 12px 16px;
             border-radius: 10px;
-            font-size: 0.92rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            text-align: center;
+            margin-bottom: 18px;
+            font-size: 0.93rem;
         }
 
         .question-box {
             background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            border: 1.5px solid #e2e8f0;
             border-radius: 12px;
             margin-bottom: 18px;
             padding: 18px;
@@ -576,11 +625,11 @@
 
     <!-- NAVEGACIÓN -->
     <div class="nav-tabs">
-        <button class="tab-btn active" onclick="switchTab('tab-registro')">1. Registro del Estudiante</button>
-        <button class="tab-btn" onclick="switchTab('tab-clase')">2. Realidad Nacional y EIS (80% / 20%)</button>
-        <button class="tab-btn" onclick="switchTab('tab-tarea')">3. Reflexión Personal (16 Años)</button>
-        <button class="tab-btn" onclick="switchTab('tab-evaluacion')">4. Evaluación (20 Preguntas / 10 pts)</button>
-        <button class="tab-btn locked" id="tab-btn-reporte" onclick="switchTab('tab-reporte')">🔒 5. Resultado y Plataforma</button>
+        <button type="button" class="tab-btn active" onclick="switchTab('tab-registro')">1. Registro del Estudiante</button>
+        <button type="button" class="tab-btn" onclick="switchTab('tab-clase')">2. Realidad Nacional y EIS (80% / 20%)</button>
+        <button type="button" class="tab-btn" onclick="switchTab('tab-tarea')">3. Reflexión Personal (16 Años)</button>
+        <button type="button" class="tab-btn" onclick="switchTab('tab-evaluacion')">4. Evaluación (20 Preguntas / 10 pts)</button>
+        <button type="button" class="tab-btn locked" id="tab-btn-reporte" onclick="switchTab('tab-reporte')">🔒 5. Resultado y Plataforma</button>
     </div>
 
     <!-- PESTAÑA 1: REGISTRO PERSONAL DEL ESTUDIANTE -->
@@ -781,7 +830,7 @@
             <span class="section-badge" style="background:#dbeafe; color:#1d4ed8;">Bloque 2 • Aplicación Matemática Sencilla (20%)</span>
             <h3 style="color: var(--primary); margin-bottom: 10px;">📊 Medidas de Dispersión aplicadas a los Datos del Ecuador</h3>
             <p style="margin-bottom: 14px;">
-                Para entender cómo varían las edades en los casos de embarazo adolescente registrados en un centro de salud ($n = 10$ adolescentes: <strong>14, 16, 13, 17, 15, 16, 14, 18, 15, 14</strong>), usamos 4 herramientas estadísticas súper sencillas:
+                Para entender cómo varían las edades en los casos de embarazo adolescente registrados en un centro de salud (<em>n</em> = 10 adolescentes: <strong>14, 16, 13, 17, 15, 16, 14, 18, 15, 14</strong>), usamos 4 herramientas estadísticas súper sencillas:
             </p>
 
             <!-- DIBUJO SVG 3: GRÁFICO VISUAL DE DISPERSIÓN -->
@@ -837,7 +886,7 @@
         </div>
 
         <div style="margin-top: 28px; text-align: center;">
-            <button class="btn btn-eis" onclick="switchTab('tab-tarea')">Ir a Mi Reflexión Personal (16 Años) →</button>
+            <button type="button" class="btn btn-eis" onclick="switchTab('tab-tarea')">Ir a Mi Reflexión Personal (16 Años) →</button>
         </div>
     </div>
 
@@ -976,20 +1025,25 @@
             </div>
 
             <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;" class="no-print">
-                <button class="btn btn-eis" onclick="sincronizarNotaConPlataforma()">🔄 Reenviar Nota a la Plataforma</button>
-                <button class="btn btn-primary" onclick="window.print()">🖨 Imprimir o Guardar en PDF</button>
-                <button class="btn" onclick="descargarComprobanteTxt()">💾 Descargar Comprobante (.txt)</button>
+                <button type="button" id="btn-reenviar-plataforma" class="btn btn-eis" onclick="sincronizarNotaConPlataforma()">🔄 Reenviar Nota a la Plataforma</button>
+                <button type="button" class="btn btn-primary" onclick="window.print()">🖨 Imprimir o Guardar en PDF</button>
+                <button type="button" class="btn" onclick="descargarComprobanteTxt()">💾 Descargar Comprobante (.txt)</button>
             </div>
         </div>
     </div>
 
     <script>
-        const PLATAFORMA_API_URL = "https://plataforma-matematicas-bgu.onrender.com";
         const urlParams = new URLSearchParams(window.location.search);
-        const URL_CEDULA = (urlParams.get("cedula") || localStorage.getItem("cedula_estudiante") || "").trim();
+        const PLATAFORMA_API_URL = (urlParams.get("api_url") || "https://plataforma-matematicas-bgu.onrender.com").replace(/\/+$/, "");
+        const URL_CEDULA = (urlParams.get("cedula") || "").trim().replace(/\s+/g, "");
+        const CEDULA_INICIAL = (URL_CEDULA || localStorage.getItem("cedula_estudiante") || "").trim().replace(/\s+/g, "");
         const URL_EVALUACION_ID = (urlParams.get("evaluacion_id") || "").trim();
         const URL_MODULO_ID = (urlParams.get("modulo_id") || "").trim();
-        const URL_CALIFICAR_URL = (urlParams.get("calificar_url") || "").trim();
+        const _rawCalificarUrl = (urlParams.get("calificar_url") || "").trim();
+        const URL_CALIFICAR_URL = _rawCalificarUrl
+            ? (_rawCalificarUrl.startsWith("/") ? `${PLATAFORMA_API_URL}${_rawCalificarUrl}` : _rawCalificarUrl)
+            : (URL_MODULO_ID ? `${PLATAFORMA_API_URL}/api/modulo/${encodeURIComponent(URL_MODULO_ID)}/calificar/` : "");
+        const TIENE_CONEXION_PLATAFORMA = Boolean(URL_CALIFICAR_URL || URL_EVALUACION_ID);
 
         if (URL_CEDULA) {
             localStorage.setItem("cedula_estudiante", URL_CEDULA);
@@ -1004,10 +1058,44 @@
         let fechaFin = "";
         let horaFin = "";
         let notaFinal = 0;
-        let aciertosTotales = 0;
+        let aciertosTotales = null;
         let evaluado = false;
         let registroGuardado = false;
         let reflexionGuardadaTexto = "";
+        let ultimoEstadoSyncTxt = "Pendiente de envío";
+        let cedulaHistorialCargada = "";
+
+        function escapeHtml(txt) {
+            return String(txt || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function normalizarTexto(txt) {
+            return String(txt || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase();
+        }
+
+        function limpiarCedula(val) {
+            return String(val || "").trim().replace(/\s+/g, "");
+        }
+
+        function actualizarBannerConexionInicial() {
+            const topBanner = document.getElementById("platform-badge-top");
+            if (!topBanner) return;
+            topBanner.style.display = "block";
+            if (TIENE_CONEXION_PLATAFORMA) {
+                topBanner.className = "platform-connection-banner";
+                topBanner.innerHTML = "🔗 Conectado con Plataforma Matemática BGU • Al terminar tu evaluación, tu nota (o promedio de 2 intentos) sobre 10 puntos se registrará automáticamente con tu número de cédula.";
+            } else {
+                topBanner.className = "platform-connection-banner warn";
+                topBanner.innerHTML = "⚠️ Atención: abriste este enlace sin los datos del Aula Virtual (falta <code>modulo_id</code> / <code>evaluacion_id</code>). Tu nota <strong>NO</strong> se guardará automáticamente. Vuelve al Aula Virtual y entra desde el botón <strong>“Iniciar Módulo →”</strong>.";
+            }
+        }
 
         const bancoPreguntas = [
             // 16 PREGUNTAS CONCEPTUALES (80%) - SÚPER SENCILLAS
@@ -1232,7 +1320,12 @@
                         notaFinal = calcularPromedioIntentos(notasIntentos);
                         fechaFin = data.fechaFin || "";
                         horaFin = data.horaFin || "";
+                        aciertosTotales = (typeof data.ultimoAciertos === "number") ? data.ultimoAciertos : null;
+                        if (typeof data.reflexion === "string" && data.reflexion && !reflexionGuardadaTexto) {
+                            reflexionGuardadaTexto = data.reflexion;
+                        }
                         evaluado = true;
+                        cedulaHistorialCargada = cedula;
 
                         document.getElementById('intentos-display').innerText = intentosRestantes;
                         const btnReporte = document.getElementById('tab-btn-reporte');
@@ -1242,9 +1335,42 @@
                         if (intentosRestantes === 0) {
                             document.getElementById('btn-evaluar').disabled = true;
                             document.getElementById('btn-evaluar').innerText = "Sin intentos restantes (2 de 2 completados)";
+                        } else {
+                            document.getElementById('btn-evaluar').disabled = false;
+                            document.getElementById('btn-evaluar').innerText = "✔ Finalizar Intento y Enviar Nota a la Plataforma";
+                            document.getElementById('avg-rule-banner').innerHTML =
+                                `📊 Intento 1 registrado: <strong>${notasIntentos[0].toFixed(2)} / 10.00 pts</strong>. Si realizas este 2do intento, tu nota oficial será el <strong>PROMEDIO</strong> entre ambos intentos.`;
                         }
+                        return;
                     }
                 }
+                if (cedulaHistorialCargada && cedulaHistorialCargada !== cedula && evaluado) {
+                    notasIntentos = [];
+                    intentosRestantes = MAX_INTENTOS;
+                    notaFinal = 0;
+                    aciertosTotales = null;
+                    fechaFin = "";
+                    horaFin = "";
+                    evaluado = false;
+                    ultimoEstadoSyncTxt = "Pendiente de envío";
+
+                    document.getElementById('intentos-display').innerText = intentosRestantes;
+                    document.getElementById('btn-evaluar').disabled = false;
+                    document.getElementById('btn-evaluar').innerText = "✔ Finalizar Intento y Enviar Nota a la Plataforma";
+                    document.getElementById('avg-rule-banner').innerHTML =
+                        "📊 Regla de Calificación: Tienes hasta 2 intentos. Si realizas los 2 intentos, se calculará automáticamente el <strong>PROMEDIO de ambos</strong> y esa nota final se enviará a la plataforma.";
+                    const btnReporte = document.getElementById('tab-btn-reporte');
+                    if (btnReporte) {
+                        btnReporte.classList.add('locked');
+                        btnReporte.innerText = "🔒 5. Resultado y Plataforma";
+                    }
+                    const detalleCont = document.getElementById("detalle-respuestas-reporte");
+                    if (detalleCont) detalleCont.innerHTML = "";
+                    document.getElementById('bloqueo-mensaje').style.display = "block";
+                    document.getElementById('contenido-reporte-oficial').style.display = "none";
+                    renderizarPreguntas();
+                }
+                cedulaHistorialCargada = cedula;
             } catch (e) {}
         }
 
@@ -1254,6 +1380,8 @@
                 localStorage.setItem(obtenerStorageKeyIntentos(cedula), JSON.stringify({
                     notas: notasIntentos,
                     notaFinal: notaFinal,
+                    ultimoAciertos: aciertosTotales,
+                    reflexion: reflexionGuardadaTexto,
                     fechaFin: fechaFin,
                     horaFin: horaFin
                 }));
@@ -1289,11 +1417,11 @@
                 box.className = "question-box";
                 box.innerHTML = `
                     <span class="q-tag ${q.tipo}">${q.tipo === "eis" ? "Conceptualización EIS / Ecuador (0.50 pts)" : "Matemática Aplicada (0.50 pts)"}</span>
-                    <h4>${q.pregunta}</h4>
+                    <h4>${escapeHtml(q.pregunta)}</h4>
                     ${opcionesMezcladas.map((op, i) => `
                         <label class="option-label">
                             <input type="radio" name="q_${q.id}" value="${i}">
-                            <span>${op.txt}</span>
+                            <span>${escapeHtml(op.txt)}</span>
                         </label>
                     `).join("")}
                 `;
@@ -1304,24 +1432,37 @@
         async function buscarEstudiantePorCedula(silencioso = false) {
             const cedInput = document.getElementById("cedula-estudiante");
             const fb = document.getElementById("lookup-feedback");
-            const ced = (cedInput ? cedInput.value : "").trim();
-            if (!ced || ced.length < 8) return;
+            const ced = limpiarCedula(cedInput ? cedInput.value : "");
+            if (cedInput) cedInput.value = ced;
+
+            if (!ced || ced.length < 8) {
+                if (!silencioso && fb) {
+                    fb.className = "feedback error";
+                    fb.textContent = "⚠️ Ingresa un número de cédula válido (al menos 8 a 10 dígitos, sin espacios).";
+                }
+                return;
+            }
 
             localStorage.setItem("cedula_estudiante", ced);
             cargarHistorialIntentos(ced);
 
             try {
-                const resp = await fetch(`${PLATAFORMA_API_URL}/api/estudiante/${encodeURIComponent(ced)}/`);
+                const qsEval = URL_EVALUACION_ID ? `?evaluacion_id=${encodeURIComponent(URL_EVALUACION_ID)}` : "";
+                const resp = await fetch(`${PLATAFORMA_API_URL}/api/estudiante/${encodeURIComponent(ced)}/${qsEval}`);
+                if (!resp.ok) {
+                    throw new Error(`HTTP ${resp.status}`);
+                }
                 const data = await resp.json();
                 if (data && data.encontrado) {
                     const nomInput = document.getElementById("nombre-estudiante");
                     if (nomInput) nomInput.value = data.apellidos_nombres || "";
 
                     const cursoStr = data.curso || "";
+                    const cursoNorm = normalizarTexto(cursoStr);
                     const espSel = document.getElementById("especialidad");
                     if (espSel) {
                         for (const opt of espSel.options) {
-                            if (opt.value && cursoStr.toLowerCase().includes(opt.value.toLowerCase())) {
+                            if (opt.value && cursoNorm.includes(normalizarTexto(opt.value))) {
                                 espSel.value = opt.value;
                                 break;
                             }
@@ -1329,34 +1470,44 @@
                     }
                     const parSel = document.getElementById("paralelo");
                     if (parSel) {
-                        const m = cursoStr.match(/['"“”]([A-C])['"“”]/i);
+                        const m = cursoStr.match(/['"“”]([A-C])['"“”]/i)
+                            || cursoStr.match(/paralelo\s*['"“”]?([A-C])\b/i)
+                            || cursoStr.match(/\b([A-C])\s*$/i);
                         if (m) parSel.value = m[1].toUpperCase();
                     }
 
-                    document.getElementById("platform-badge-top").style.display = "block";
+                    actualizarBannerConexionInicial();
                     if (!silencioso && fb) {
                         fb.className = "feedback success";
-                        fb.textContent = `✅ Estudiante verificado en la plataforma: ${data.apellidos_nombres}`;
+                        const avisoNota = data.ya_evaluado
+                            ? ` (Nota previa registrada: ${Number(data.nota_obtenida || 0).toFixed(2)} / 10.00)`
+                            : "";
+                        fb.textContent = `✅ Estudiante verificado en la plataforma: ${data.apellidos_nombres}${avisoNota}`;
                     }
                 } else if (!silencioso && fb) {
                     fb.className = "feedback error";
                     fb.textContent = "ℹ️ Cédula no encontrada en la lista automática; completa manualmente tus apellidos, nombres, especialidad y paralelo.";
                 }
-            } catch (e) {}
+            } catch (e) {
+                if (!silencioso && fb) {
+                    fb.className = "feedback error";
+                    fb.textContent = "⚠️ No se pudo conectar con la plataforma en este momento (puede estar iniciando el servidor). Espera unos segundos y vuelve a pulsar Verificar, o completa tus datos manualmente.";
+                }
+            }
         }
 
         document.addEventListener("DOMContentLoaded", async function() {
             renderizarPreguntas();
-            if (URL_CEDULA) {
+            actualizarBannerConexionInicial();
+            if (CEDULA_INICIAL) {
                 const cedInput = document.getElementById("cedula-estudiante");
-                if (cedInput) cedInput.value = URL_CEDULA;
-                document.getElementById("platform-badge-top").style.display = "block";
+                if (cedInput) cedInput.value = CEDULA_INICIAL;
                 await buscarEstudiantePorCedula(true);
             }
         });
 
         function datosRegistradosValidos() {
-            const ced = document.getElementById('cedula-estudiante').value.trim();
+            const ced = limpiarCedula(document.getElementById('cedula-estudiante').value);
             const nombre = document.getElementById('nombre-estudiante').value.trim();
             const esp = document.getElementById('especialidad').value;
             const par = document.getElementById('paralelo').value;
@@ -1369,7 +1520,9 @@
                 return;
             }
 
-            const ced = document.getElementById('cedula-estudiante').value.trim();
+            const cedInput = document.getElementById('cedula-estudiante');
+            const ced = limpiarCedula(cedInput.value);
+            cedInput.value = ced;
             localStorage.setItem("cedula_estudiante", ced);
             cargarHistorialIntentos(ced);
 
@@ -1520,7 +1673,7 @@
 
             bancoPreguntas.forEach((q) => {
                 const sel = document.querySelector(`input[name="q_${q.id}"]:checked`);
-                const idx = sel ? parseInt(sel.value) : -1;
+                const idx = sel ? parseInt(sel.value, 10) : -1;
                 const opcionElegida = idx !== -1 ? q.opcionesRenderizadas[idx] : null;
                 const opcionCorrecta = q.opcionesRenderizadas.find(o => o.esCorrecta);
                 const esCorrecta = opcionElegida ? opcionElegida.esCorrecta : false;
@@ -1529,7 +1682,8 @@
 
                 const div = document.createElement("div");
                 div.className = `review-item ${esCorrecta ? "review-ok" : "review-bad"}`;
-                div.innerHTML = `<strong>Pregunta ${q.id}:</strong> ${esCorrecta ? "✔ Correcta (+0.50 pts)" : `✘ Incorrecta — Respuesta correcta: <strong>${opcionCorrecta.txt}</strong>`}`;
+                const txtCorr = escapeHtml(opcionCorrecta ? opcionCorrecta.txt : "");
+                div.innerHTML = `<strong>Pregunta ${q.id}:</strong> ${esCorrecta ? "✔ Correcta (+0.50 pts)" : `✘ Incorrecta — Respuesta correcta: <strong>${txtCorr}</strong>`}`;
                 detalleCont.appendChild(div);
             });
 
@@ -1544,7 +1698,7 @@
             fechaFin = ahora.toLocaleDateString('es-EC');
             horaFin = ahora.toLocaleTimeString('es-EC');
 
-            const cedulaActiva = document.getElementById('cedula-estudiante').value.trim();
+            const cedulaActiva = limpiarCedula(document.getElementById('cedula-estudiante').value);
             guardarHistorialIntentos(cedulaActiva);
 
             evaluado = true;
@@ -1559,12 +1713,12 @@
                 document.getElementById('btn-evaluar').disabled = true;
                 document.getElementById('btn-evaluar').innerText = "Sin intentos restantes (2 de 2 completados)";
             } else {
+                document.getElementById('btn-evaluar').disabled = false;
                 document.getElementById('avg-rule-banner').innerHTML =
                     `📊 Intento 1 registrado: <strong>${notasIntentos[0].toFixed(2)} / 10.00 pts</strong>. Si realizas este 2do intento, tu nota oficial será el <strong>PROMEDIO</strong> entre ambos intentos.`;
                 renderizarPreguntas();
             }
 
-            actualizarResumen();
             switchTab('tab-reporte');
             await sincronizarNotaConPlataforma();
         }
@@ -1574,11 +1728,13 @@
                 document.getElementById('bloqueo-mensaje').style.display = "none";
                 document.getElementById('contenido-reporte-oficial').style.display = "block";
 
-                const cedActiva = (document.getElementById('cedula-estudiante').value || URL_CEDULA || "No ingresada").trim();
+                const cedActiva = limpiarCedula(document.getElementById('cedula-estudiante').value || URL_CEDULA) || "No ingresada";
                 const nomActivo = (document.getElementById('nombre-estudiante').value || "Sin nombre").trim();
 
                 document.getElementById('badge-nota').innerText = `${notaFinal.toFixed(2)} / 10.00 Puntos`;
-                document.getElementById('badge-aciertos').innerText = `Último intento: ${aciertosTotales} de 20 preguntas correctas`;
+                document.getElementById('badge-aciertos').innerText = (typeof aciertosTotales === "number")
+                    ? `Último intento: ${aciertosTotales} de 20 preguntas correctas`
+                    : "Intentos recuperados del historial guardado en este equipo";
 
                 const desgloseBox = document.getElementById('badge-desglose-intentos');
                 if (notasIntentos.length === 1) {
@@ -1613,61 +1769,126 @@
 
         async function sincronizarNotaConPlataforma() {
             const banner = document.getElementById("plataforma-sync-banner");
-            const cedulaActiva = (document.getElementById("cedula-estudiante").value || URL_CEDULA || localStorage.getItem("cedula_estudiante") || "").trim();
+            const btnReenviar = document.getElementById("btn-reenviar-plataforma");
+            const inputCed = limpiarCedula(document.getElementById("cedula-estudiante").value);
+            const cedulaActiva = inputCed || URL_CEDULA || limpiarCedula(localStorage.getItem("cedula_estudiante"));
+            const nombreActivo = (document.getElementById("nombre-estudiante").value || "").trim();
 
             if (!cedulaActiva) {
+                ultimoEstadoSyncTxt = "No enviado (falta cédula)";
                 banner.className = "sync-banner sync-warn no-print";
                 banner.innerHTML = "⚠️ No se detectó número de cédula. Ingresa tu cédula en la Pestaña 1 para vincular tu nota.";
+                return;
+            }
+
+            if (!TIENE_CONEXION_PLATAFORMA) {
+                ultimoEstadoSyncTxt = "No enviado (abierto sin modulo_id ni evaluacion_id)";
+                banner.className = "sync-banner sync-warn no-print";
+                banner.innerHTML = `ℹ️ Nota oficial calculada: <strong>${notaFinal.toFixed(2)} / 10.00</strong> (Cédula: ${escapeHtml(cedulaActiva)}). No se envió automáticamente porque este enlace se abrió sin los parámetros del Aula Virtual (falta <code>modulo_id</code> / <code>evaluacion_id</code>). Ingresa desde el Aula Virtual → <strong>“Iniciar Módulo →”</strong> y descarga tu comprobante (.txt) como respaldo.`;
                 return;
             }
 
             localStorage.setItem("cedula_estudiante", cedulaActiva);
             const tipoTexto = notasIntentos.length >= 2 ? "promedio de los 2 intentos" : "calificación";
             banner.className = "sync-banner sync-warn no-print";
-            banner.innerHTML = `⏳ Enviando ${tipoTexto} (${notaFinal.toFixed(2)} / 10.00) de la cédula ${cedulaActiva} a la Plataforma Matemática BGU...`;
+            banner.innerHTML = `⏳ Enviando ${tipoTexto} (${notaFinal.toFixed(2)} / 10.00) de la cédula ${escapeHtml(cedulaActiva)} a la Plataforma Matemática BGU...`;
+
+            if (btnReenviar) btnReenviar.disabled = true;
 
             let enviado = false;
+            let yaRegistradaNota = null;
+            const errores = [];
 
-            if (typeof window.enviarNotaPlataforma === "function") {
-                await window.enviarNotaPlataforma(notaFinal);
-                if (URL_MODULO_ID || URL_CALIFICAR_URL) {
-                    enviado = true;
+            try {
+                if (URL_CALIFICAR_URL && typeof window.enviarNotaPlataforma === "function") {
+                    const resMod = await window.enviarNotaPlataforma(notaFinal, null, cedulaActiva, nombreActivo);
+                    if (resMod && resMod.ok) {
+                        enviado = true;
+                    } else if (resMod && resMod.ya_registrada) {
+                        yaRegistradaNota = resMod.nota_10;
+                    } else if (resMod && resMod.error) {
+                        errores.push(resMod.error);
+                    }
                 }
-            }
 
-            if (URL_EVALUACION_ID) {
-                try {
-                    const resp = await fetch(`${PLATAFORMA_API_URL}/api/evaluacion/guardar-nota/`, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            cedula: cedulaActiva,
-                            evaluacion_id: URL_EVALUACION_ID,
-                            nota: notaFinal
-                        })
+                if (URL_EVALUACION_ID) {
+                    const endpointEval = `${PLATAFORMA_API_URL}/api/evaluacion/guardar-nota/`;
+                    const payloadEval = JSON.stringify({
+                        cedula: cedulaActiva,
+                        evaluacion_id: URL_EVALUACION_ID,
+                        nota: notaFinal
                     });
-                    const data = await resp.json();
-                    if (data && data.ok) enviado = true;
-                } catch (e) {}
-            }
 
-            if (enviado) {
-                banner.className = "sync-banner sync-ok no-print";
-                banner.innerHTML = `✅ ¡${notasIntentos.length >= 2 ? "Promedio final" : "Calificación"} (${notaFinal.toFixed(2)} / 10.00 puntos) registrado exitosamente en la Plataforma Matemática BGU para la cédula ${cedulaActiva}!`;
-            } else {
-                banner.className = "sync-banner sync-warn no-print";
-                banner.innerHTML = `ℹ️ Nota oficial calculada: <strong>${notaFinal.toFixed(2)} / 10.00</strong> (Cédula: ${cedulaActiva}). Si abriste este archivo fuera de un módulo asignado en la plataforma, descarga o imprime tu comprobante como respaldo.`;
+                    let resEval = null;
+                    for (let intentoRed = 0; intentoRed < 2; intentoRed++) {
+                        try {
+                            const resp = await fetch(endpointEval, {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: payloadEval
+                            });
+                            const data = await resp.json().catch(() => ({}));
+                            if (resp.ok && data && data.ok) {
+                                resEval = { ok: true, data };
+                                break;
+                            }
+                            if (resp.status >= 500 && intentoRed === 0) {
+                                await new Promise(r => setTimeout(r, 2000));
+                                continue;
+                            }
+                            resEval = {
+                                ok: false,
+                                error: (data && (data.error || data.mensaje)) || `Error HTTP ${resp.status}`
+                            };
+                            break;
+                        } catch (err) {
+                            if (intentoRed === 0) {
+                                await new Promise(r => setTimeout(r, 2000));
+                                continue;
+                            }
+                            resEval = { ok: false, error: "Sin conexión con el servidor (reintenta en unos segundos)." };
+                        }
+                    }
+
+                    if (resEval && resEval.ok) {
+                        enviado = true;
+                    } else if (resEval && resEval.error) {
+                        errores.push(resEval.error);
+                    }
+                }
+
+                if (enviado) {
+                    ultimoEstadoSyncTxt = `Registrado exitosamente en plataforma (${notaFinal.toFixed(2)} / 10.00)`;
+                    banner.className = "sync-banner sync-ok no-print";
+                    banner.innerHTML = `✅ ¡${notasIntentos.length >= 2 ? "Promedio final" : "Calificación"} (${notaFinal.toFixed(2)} / 10.00 puntos) registrado exitosamente en la Plataforma Matemática BGU para la cédula ${escapeHtml(cedulaActiva)}!`;
+                } else if (yaRegistradaNota !== null && yaRegistradaNota !== undefined) {
+                    const notaSrv = Number(yaRegistradaNota).toFixed(2);
+                    ultimoEstadoSyncTxt = `Ya registrada previamente en plataforma: ${notaSrv} / 10.00 (local: ${notaFinal.toFixed(2)} / 10.00)`;
+                    banner.className = "sync-banner sync-warn no-print";
+                    banner.innerHTML = `ℹ️ Ya existe una calificación registrada en la plataforma para la cédula ${escapeHtml(cedulaActiva)}: <strong>${notaSrv} / 10.00</strong>. Este enlace no permite sobrescribirla automáticamente (tu cálculo actual local es ${notaFinal.toFixed(2)} / 10.00). Si realizaste un 2.º intento para promediar, descarga tu comprobante (.txt) como respaldo.`;
+                } else {
+                    const detalle = errores.length ? [...new Set(errores)].join(" | ") : "No se recibió confirmación del servidor.";
+                    ultimoEstadoSyncTxt = `Error al enviar: ${detalle}`;
+                    banner.className = "sync-banner sync-warn no-print";
+                    banner.innerHTML = `⚠️ No se pudo confirmar el registro en la plataforma (${escapeHtml(detalle)}). Tu nota calculada es <strong>${notaFinal.toFixed(2)} / 10.00</strong>. Pulsa <strong>“Reenviar Nota a la Plataforma”</strong> en unos segundos o descarga tu comprobante (.txt).`;
+                }
+            } finally {
+                if (btnReenviar) btnReenviar.disabled = false;
             }
         }
 
         function descargarComprobanteTxt() {
             const nom = document.getElementById('nombre-estudiante').value.trim();
-            const ced = document.getElementById('cedula-estudiante').value.trim() || URL_CEDULA || "N/A";
+            const ced = limpiarCedula(document.getElementById('cedula-estudiante').value || URL_CEDULA) || "N/A";
             const esp = document.getElementById('especialidad').value;
             const par = document.getElementById('paralelo').value;
-            const desglose = notasIntentos.length >= 2
-                ? `Intento 1: ${notasIntentos[0].toFixed(2)} | Intento 2: ${notasIntentos[1].toFixed(2)} | PROMEDIO FINAL: ${notaFinal.toFixed(2)} / 10.00`
-                : `Intento 1: ${notasIntentos[0].toFixed(2)} | NOTA FINAL: ${notaFinal.toFixed(2)} / 10.00`;
+
+            let desglose = `NOTA FINAL: ${notaFinal.toFixed(2)} / 10.00`;
+            if (notasIntentos.length >= 2) {
+                desglose = `Intento 1: ${notasIntentos[0].toFixed(2)} | Intento 2: ${notasIntentos[1].toFixed(2)} | PROMEDIO FINAL: ${notaFinal.toFixed(2)} / 10.00`;
+            } else if (notasIntentos.length === 1) {
+                desglose = `Intento 1: ${notasIntentos[0].toFixed(2)} | NOTA FINAL: ${notaFinal.toFixed(2)} / 10.00`;
+            }
 
             const contenido =
                 `ACTA INDIVIDUAL DE EVALUACIÓN - EDUCACIÓN INTEGRAL EN LA SEXUALIDAD (EIS)\n` +
@@ -1678,13 +1899,16 @@
                 `Reflexión Personal: ${reflexionGuardadaTexto || "No ingresada"}\n` +
                 `${desglose}\n` +
                 `Fecha y Hora: ${fechaFin} ${horaFin}\n` +
+                `Estado Plataforma: ${ultimoEstadoSyncTxt}\n` +
                 `Docente: Msc. Edwin Lliguipuma Enríquez`;
 
             const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
+            const urlObj = URL.createObjectURL(blob);
             const a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = `Acta_EIS_${ced}.txt`;
+            a.href = urlObj;
+            a.download = `Acta_EIS_2BGU_${ced}.txt`;
             a.click();
+            setTimeout(() => URL.revokeObjectURL(urlObj), 1000);
         }
     </script>
 
@@ -1693,35 +1917,88 @@
     (function () {
       const p = new URLSearchParams(window.location.search);
       const API_BASE = (p.get("api_url") || "https://plataforma-matematicas-bgu.onrender.com").replace(/\/+$/, "");
-      const MODULO_ID = p.get("modulo_id") || "";
-      const CALIFICAR_URL = p.get("calificar_url") || (MODULO_ID ? `${API_BASE}/api/modulo/${MODULO_ID}/calificar/` : "");
-      const CEDULA = (p.get("cedula") || localStorage.getItem("cedula_estudiante") || "").trim();
-      if (CEDULA) localStorage.setItem("cedula_estudiante", CEDULA);
+      const MODULO_ID = (p.get("modulo_id") || "").trim();
+      const rawCalUrl = (p.get("calificar_url") || "").trim();
+      const CALIFICAR_URL = rawCalUrl
+        ? (rawCalUrl.startsWith("/") ? `${API_BASE}${rawCalUrl}` : rawCalUrl)
+        : (MODULO_ID ? `${API_BASE}/api/modulo/${encodeURIComponent(MODULO_ID)}/calificar/` : "");
+      const CEDULA_URL = (p.get("cedula") || "").trim().replace(/\s+/g, "");
+      if (CEDULA_URL) localStorage.setItem("cedula_estudiante", CEDULA_URL);
 
-      window.enviarNotaPlataforma = async function (notaOAciertos, totalOpcional) {
-        const cedulaActual = (p.get("cedula") || localStorage.getItem("cedula_estudiante") || "").trim();
-        if (!CALIFICAR_URL || !cedulaActual) return;
+      window.enviarNotaPlataforma = async function (notaOAciertos, totalOpcional, cedulaOpcional, nombreOpcional) {
+        const inputEl = document.getElementById("cedula-estudiante");
+        const cedulaActual = (
+          cedulaOpcional ||
+          (inputEl ? inputEl.value : "") ||
+          CEDULA_URL ||
+          localStorage.getItem("cedula_estudiante") ||
+          ""
+        ).trim().replace(/\s+/g, "");
+
+        if (!CALIFICAR_URL) {
+          return { ok: false, error: "Falta modulo_id o calificar_url en el enlace." };
+        }
+        if (!cedulaActual) {
+          return { ok: false, error: "Falta el número de cédula del estudiante." };
+        }
+
         const payload = { cedula: cedulaActual };
+        if (nombreOpcional) {
+          payload.nombre = String(nombreOpcional).trim();
+        }
         if (totalOpcional !== undefined && totalOpcional !== null) {
           payload.aciertos = Number(notaOAciertos);
           payload.total = Number(totalOpcional);
         } else {
           payload.nota = Number(notaOAciertos);
         }
-        try {
-          await fetch(CALIFICAR_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-        } catch (e) {}
+
+        for (let intento = 0; intento < 2; intento++) {
+          try {
+            const resp = await fetch(CALIFICAR_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (resp.ok && data && data.ok) {
+              return { ok: true, status: resp.status, data };
+            }
+            if (resp.status === 403 && data && data.ya_registrada) {
+              return {
+                ok: false,
+                status: resp.status,
+                ya_registrada: true,
+                nota_10: data.nota_10,
+                error: data.mensaje || data.error || "Calificación ya registrada previamente.",
+                data
+              };
+            }
+            if (resp.status >= 500 && intento === 0) {
+              await new Promise(r => setTimeout(r, 2000));
+              continue;
+            }
+            return {
+              ok: false,
+              status: resp.status,
+              error: (data && (data.mensaje || data.error)) || `Error HTTP ${resp.status}`,
+              data
+            };
+          } catch (e) {
+            if (intento === 0) {
+              await new Promise(r => setTimeout(r, 2000));
+              continue;
+            }
+            return { ok: false, error: "Sin conexión con el servidor (reintenta en unos segundos)." };
+          }
+        }
+        return { ok: false, error: "No se pudo completar el envío." };
       };
 
       const origFetch = window.fetch;
       window.fetch = function (url, opts) {
         try {
-          const cedulaActual = (p.get("cedula") || localStorage.getItem("cedula_estudiante") || "").trim();
-          if (CALIFICAR_URL && cedulaActual && typeof url === "string" && url.includes("script.google.com") && opts && opts.body) {
+          if (CALIFICAR_URL && typeof url === "string" && url.includes("script.google.com") && opts && opts.body) {
             const txt = typeof opts.body === "string" ? opts.body : "";
             const mNota = txt.match(/"(?:nota|puntaje|calificacion|aciertos)"\s*:\s*"?([0-9]+(?:[.,][0-9]+)?)"?/i);
             const mTot = txt.match(/"total"\s*:\s*"?([0-9]+(?:[.,][0-9]+)?)"?/i);
